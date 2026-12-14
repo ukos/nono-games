@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PIPE IT! Script More, Work Less マニュアル | NONO GAMES</title>
+<meta name="description" content="PIPE IT! ― Script More, Work Less のプレイヤーマニュアル。">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icon-180.png">
+<style>
+  :root{
+    --bg:#0b0e17; --panel:#131826; --panel2:#0e1220; --line:#2a3242;
+    --ink:#ece6d6; --sub:#9aa7bd; --gold:#e8b030; --accent:#6aa0e0;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:#05070c}
+  body{
+    font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP",sans-serif;
+    color:var(--ink);
+  }
+  .wrap{
+    max-width:480px; margin:0 auto; min-height:100dvh;
+    background:var(--bg);
+    padding:calc(20px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));
+    box-shadow:0 0 0 1px #1a2132, 0 0 60px rgba(0,0,0,.8);
+  }
+  header{padding:10px 0 2px}
+  .brand{margin:0; font-size:12px; font-weight:700; letter-spacing:.16em; color:var(--sub)}
+  h1{margin:8px 0 0; font-size:25px; line-height:1.35}
+  h1 .sub{display:block; margin-top:3px; font-size:15px; font-weight:600; color:var(--gold); letter-spacing:.08em}
+  .rule{height:3px; background:linear-gradient(90deg,transparent,var(--line) 20%,var(--line) 80%,transparent); margin:18px 0 2px; border:0}
+  section{margin-top:26px}
+  section h2{
+    margin:0 0 10px; font-size:16px; line-height:1.5; color:var(--gold);
+    border-bottom:1px solid var(--line); padding-bottom:6px;
+  }
+  p{margin:0; font-size:14.5px; line-height:1.9}
+  ul,ol{margin:0; padding-left:1.45em}
+  li{font-size:14.5px; line-height:1.9; margin:2px 0}
+  .footlinks{margin-top:38px; display:flex; flex-direction:column; gap:14px}
+  .play-btn{
+    display:block; text-align:center; padding:14px 10px;
+    background:var(--panel); border:2px solid var(--gold); border-radius:12px;
+    color:var(--gold); font-weight:700; font-size:15px; text-decoration:none;
+  }
+  .back{display:block; text-align:center; color:var(--sub); font-size:13px; text-decoration:none; padding:6px}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+  <header>
+    <p class="brand">NONO GAMES マニュアル</p>
+    <h1>PIPE IT!<span class="sub">Script More, Work Less</span></h1>
+  </header>
+  <hr class="rule">
+  <main>
+    <section>
+      <h2>① このゲームの目的</h2>
+      <p>パソコンの運用作業を、PowerShell（パワーシェル）のコマンドを自分で打ってこなしていく学習ゲームです。最初は手打ちで作業し、慣れたらスクリプトにまとめて自動化する。「書けるようになる」こと自体が上達です。</p>
+    </section>
+    <section>
+      <h2>② 遊び方の流れ</h2>
+      <ul>
+        <li>タイトル画面で「はじめる」を押します
+        </li>
+        <li>テーマ（仕事の種類）を選びます。最初はレベル1の2テーマだけが開いています
+        </li>
+        <li>段階（1〜5）を選びます。段階は順番に開いていきます
+        </li>
+        <li>依頼文を読んで、画面のコマンド入力欄にコマンドを打ち、「実行」を押します
+        </li>
+        <li>依頼どおりの結果になればクリアです。クリアすると実務メモが読めます
+        </li>
+        <li>段階5では、作ったスクリプトを自動実行に登録し、「時間を進める」ボタンで先の時間へ進めて、自動で仕事が片付くか確かめます
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>③ 操作のしかた</h2>
+      <ul>
+        <li><strong>入力は画面のキーボードだけ</strong>で行います（端末のキーボードは出ません）。英字ページと記号ページを切り替えて使います
+        </li>
+        <li><strong>チップ</strong>：よく使うコマンドや記号は、チップをタップすると入力欄に入ります。長いコマンドはチップの活用が近道です
+        </li>
+        <li><strong>$_ のキー</strong>：パイプラインで前の結果を受ける「$_」は専用キーで一発入力できます
+        </li>
+        <li><strong>実行</strong>：打ち終わったら「実行」ボタン。何度でも打ち直せます
+        </li>
+        <li><strong>もどる</strong>：段階の選択やテーマの選択に戻れます。入力の途中でも、クリア状況は消えません
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>④ ルール</h2>
+      <ul>
+        <li>仕事は全部で16テーマ×5段階＝80件あります
+        </li>
+        <li>テーマにはレベル（1〜8）が付いています。そのレベルのテーマを全部クリアすると、次のレベルのテーマがまとめて開きます
+        </li>
+        <li>段階は、前の段階をクリアすると次が開きます
+        </li>
+        <li>判定は「書いたコマンドの見た目」ではなく「実行した結果」で行います。依頼どおりの結果になれば、書き方が模範と違ってもクリアです
+        </li>
+        <li>間違えてもペナルティはありません。どこが違うかメッセージが出るので、直してもう一度実行できます
+        </li>
+        <li>段階4では、作った関数が別の条件でも正しく動くか、見えないテストでも確かめられます
+        </li>
+        <li>テーマを自動化する（段階5をクリアする）と「自動化率」が上がります。16テーマ全部を自動化すると100%です
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>⑤ コツ・ヒント</h2>
+      <ul>
+        <li>まずは依頼文と、画面に表示されているフォルダやサーバーの中身をよく読むこと。条件（日数・サイズ・名前）は依頼文の中にあります
+        </li>
+        <li>段階1は1つのコマンド、段階2は「｜」でつなぐ、段階3は条件で絞る、段階4は関数にまとめる、段階5は自動化、と型が決まっています。前の段階で書いたものが次の段階の土台になります
+        </li>
+        <li>段階5は「登録してから時間を進める」のが手順です。進めた先で新しいファイルや出来事が増えていても正しく処理できるかが腕の見せどころです
+        </li>
+        <li>クリア後の実務メモには、現場での本当のやり方や注意点が書いてあります。読むと次のテーマが楽になります
+        </li>
+        <li>概念図が出るメモもあります（パイプラインの流れ、エラー処理の分岐など）。流れを掴むのに使ってください
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>⑥ 補足</h2>
+      <ul>
+        <li>進み具合は自動で保存されます。途中で閉じても、続きから遊べます
+        </li>
+        <li>音は効果音のみで、音楽はありません
+        </li>
+        <li>テーマ一覧：ファイル整理／ディスク棚卸し／ログ調査／プロセス・サービス監視／ユーザーアカウント管理／ネットワーク疎通確認／バックアップ運用／ソフトウェア棚卸し／イベントログ監視／自分で調べる／定例レポート作成／データの受け渡し／エラー処理／安全な実行／スクリプトとして届ける／リモート実行
+        </li>
+      </ul>
+    </section>
+    <nav class="footlinks">
+      <a class="play-btn" href="https://ukos.github.io/nono-pipe-it-playground/">▶ ゲームで遊ぶ</a>
+      <a class="back" href="../index.html">ポータルへ戻る</a>
+    </nav>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ROUTE 301 マニュアル | NONO GAMES</title>
+<meta name="description" content="ROUTE 301 のプレイヤーマニュアル。">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icon-180.png">
+<style>
+  :root{
+    --bg:#0b0e17; --panel:#131826; --panel2:#0e1220; --line:#2a3242;
+    --ink:#ece6d6; --sub:#9aa7bd; --gold:#e8b030; --accent:#6aa0e0;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:#05070c}
+  body{
+    font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP",sans-serif;
+    color:var(--ink);
+  }
+  .wrap{
+    max-width:480px; margin:0 auto; min-height:100dvh;
+    background:var(--bg);
+    padding:calc(20px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));
+    box-shadow:0 0 0 1px #1a2132, 0 0 60px rgba(0,0,0,.8);
+  }
+  header{padding:10px 0 2px}
+  .brand{margin:0; font-size:12px; font-weight:700; letter-spacing:.16em; color:var(--sub)}
+  h1{margin:8px 0 0; font-size:25px; line-height:1.35}
+  h1 .sub{display:block; margin-top:3px; font-size:15px; font-weight:600; color:var(--gold); letter-spacing:.08em}
+  .rule{height:3px; background:linear-gradient(90deg,transparent,var(--line) 20%,var(--line) 80%,transparent); margin:18px 0 2px; border:0}
+  section{margin-top:26px}
+  section h2{
+    margin:0 0 10px; font-size:16px; line-height:1.5; color:var(--gold);
+    border-bottom:1px solid var(--line); padding-bottom:6px;
+  }
+  p{margin:0; font-size:14.5px; line-height:1.9}
+  ul,ol{margin:0; padding-left:1.45em}
+  li{font-size:14.5px; line-height:1.9; margin:2px 0}
+  .footlinks{margin-top:38px; display:flex; flex-direction:column; gap:14px}
+  .play-btn{
+    display:block; text-align:center; padding:14px 10px;
+    background:var(--panel); border:2px solid var(--gold); border-radius:12px;
+    color:var(--gold); font-weight:700; font-size:15px; text-decoration:none;
+  }
+  .back{display:block; text-align:center; color:var(--sub); font-size:13px; text-decoration:none; padding:6px}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+  <header>
+    <p class="brand">NONO GAMES マニュアル</p>
+    <h1>ROUTE 301</h1>
+  </header>
+  <hr class="rule">
+  <main>
+    <section>
+      <h2>① このゲームの目的</h2>
+      <p>ネットワークの試験「CCNA（200-301）」の対策アプリです。試験形式の問題演習（試験対策編）と、現場の障害診断（現場実践編）の2つの編で学べます。</p>
+    </section>
+    <section>
+      <h2>② 遊び方の流れ</h2>
+      <ul>
+        <li>タイトル画面で「はじめる」を押します
+        </li>
+        <li>メニューから、やりたい編を選びます（試験対策編／模擬試験／間違えた問題の復習／現場実践編）
+        </li>
+        <li>試験対策編では、5つの分野から1つを選んで問題を解きます（全200問）
+        </li>
+        <li>答え合わせをして解説を読み、「次へ」で進みます
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>③ 操作のしかた</h2>
+      <ul>
+        <li>選択式の問題：選択肢をタップして選び、「回答する」を押します。複数回答の問題は、必要なだけ選んでから回答します
+        </li>
+        <li>並べ替えの問題：項目を正しい順にタップします
+        </li>
+        <li>穴埋め・ラボ形式：下に並ぶタイルを順にタップして、文やコマンドを組み立てます。もう一度タップすると取り消せます
+        </li>
+        <li>図つきの問題は、図を見ながら答えます
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>④ ルール</h2>
+      <ul>
+        <li>試験対策編：分野ごとに全問を順番に出題します。答えるたびに正解・不正解と解説が出ます
+        </li>
+        <li>模擬試験：全分野から20問が出ます。制限時間は24分です。本番形式のため、回答しても正誤は出ず、次の問題に進みます。時間切れになると、その時点で終了します
+        </li>
+        <li>模擬試験の結果では、正答率・分野別の内訳・全問の見直し（自分の回答と正解、解説）が見られます。正答率80%が合格の目安です
+        </li>
+        <li>間違えた問題の復習：間違えた問題だけが出ます。正解するとリストから外れます
+        </li>
+        <li>現場実践編：症状と証拠（設定やコマンドの出力）から、障害の原因を1つ選びます。全50件です
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>⑤ コツ・ヒント</h2>
+      <ul>
+        <li>選択肢の並び順は出題のたびに変わります。位置ではなく中身で覚えましょう
+        </li>
+        <li>解説には「なぜその答えになるか」まで書いてあります。不正解のときほど読み返すのが近道です
+        </li>
+        <li>現場実践編は、証拠の中から「おかしい1行」を探すと原因が見えてきます
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>⑥ 補足</h2>
+      <ul>
+        <li>学習記録（分野ごとのベストと正答率、復習リスト、現場実践編の解決済み）は、この端末に自動で保存されます
+        </li>
+        <li>記録を消したいときは、メニューの「学習記録をリセット」から消せます
+        </li>
+        <li>問題は、試験範囲 v2.0（2027年2月3日開始の範囲）に対応しています
+        </li>
+      </ul>
+    </section>
+    <nav class="footlinks">
+      <a class="play-btn" href="https://ukos.github.io/nono-route-301-playground/">▶ ゲームで遊ぶ</a>
+      <a class="back" href="../index.html">ポータルへ戻る</a>
+    </nav>
+  </main>
+</div>
+</body>
+</html>
