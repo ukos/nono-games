@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NONO Stage Actor マニュアル | NONO GAMES</title>
+<meta name="description" content="NONO Stage Actor のプレイヤーマニュアル。">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icon-180.png">
+<style>
+  :root{
+    --bg:#0b0e17; --panel:#131826; --panel2:#0e1220; --line:#2a3242;
+    --ink:#ece6d6; --sub:#9aa7bd; --gold:#e8b030; --accent:#6aa0e0;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:#05070c}
+  body{
+    font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP",sans-serif;
+    color:var(--ink);
+  }
+  .wrap{
+    max-width:480px; margin:0 auto; min-height:100dvh;
+    background:var(--bg);
+    padding:calc(20px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));
+    box-shadow:0 0 0 1px #1a2132, 0 0 60px rgba(0,0,0,.8);
+  }
+  header{padding:10px 0 2px}
+  .brand{margin:0; font-size:12px; font-weight:700; letter-spacing:.16em; color:var(--sub)}
+  h1{margin:8px 0 0; font-size:25px; line-height:1.35}
+  h1 .sub{display:block; margin-top:3px; font-size:15px; font-weight:600; color:var(--gold); letter-spacing:.08em}
+  .rule{height:3px; background:linear-gradient(90deg,transparent,var(--line) 20%,var(--line) 80%,transparent); margin:18px 0 2px; border:0}
+  section{margin-top:26px}
+  section h2{
+    margin:0 0 10px; font-size:16px; line-height:1.5; color:var(--gold);
+    border-bottom:1px solid var(--line); padding-bottom:6px;
+  }
+  p{margin:0; font-size:14.5px; line-height:1.9}
+  ul,ol{margin:0; padding-left:1.45em}
+  li{font-size:14.5px; line-height:1.9; margin:2px 0}
+  .footlinks{margin-top:38px; display:flex; flex-direction:column; gap:14px}
+  .play-btn{
+    display:block; text-align:center; padding:14px 10px;
+    background:var(--panel); border:2px solid var(--gold); border-radius:12px;
+    color:var(--gold); font-weight:700; font-size:15px; text-decoration:none;
+  }
+  .back{display:block; text-align:center; color:var(--sub); font-size:13px; text-decoration:none; padding:6px}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+  <header>
+    <p class="brand">NONO GAMES マニュアル</p>
+    <h1>NONO Stage Actor</h1>
+  </header>
+  <hr class="rule">
+  <main>
+    <p>※ このマニュアルは企画側で仕様書をもとに作成しました（実装との照合は未実施）。</p>
+    <section>
+      <h2>① このゲームの目的</h2>
+      <p>『NONO: Blade of the Dawn』のキャストたちが劇団の役者となり、名作を演じるストーリーテラー（会話劇）です。演目ごとに変わる配役で、古典の物語を上演します。</p>
+    </section>
+    <section>
+      <h2>② 遊び方の流れ</h2>
+      <ul>
+        <li>演目の一覧から、観たい作品を選びます
+        </li>
+        <li>物語が始まります。役者たちの会話で場面が進んでいきます
+        </li>
+        <li>最後まで観ると、その演目は観劇済みになります
+        </li>
+        <li>ほかの演目も、同じように選んで観られます
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>③ 操作のしかた</h2>
+      <ul>
+        <li>操作はタップが中心です。タップで会話と物語を読み進めます
+        </li>
+        <li>演目の選択もタップで行います
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>④ ルール</h2>
+      <ul>
+        <li>上演されるのは、著作権の切れた名作です。『藪の中』『死神』『芝浜』などが上演中です
+        </li>
+        <li>勝ち負けはありません。物語を観て楽しむ作品です
+        </li>
+        <li>演目は「カートリッジ」のように追加されていく形で、顔ぶれは BotD のキャスト（nono・ユイ・レイ・ライバルたち）で固定されています
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>⑤ コツ・ヒント</h2>
+      <ul>
+        <li>同じ役者でも、演目が変われば役どころが変わります。配役の違いも見どころです
+        </li>
+        <li>短い演目から観ていくと、劇団の顔ぶれに親しめます
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>⑥ 補足</h2>
+      <ul>
+        <li>音楽はクラシックの名曲を編曲したものです
+        </li>
+        <li>観劇の記録については、画面の案内をご確認ください
+        </li>
+      </ul>
+    </section>
+    <nav class="footlinks">
+      <a class="play-btn" href="https://ukos.github.io/nono-playground/stage-actor/">▶ ゲームで遊ぶ</a>
+      <a class="back" href="../index.html">ポータルへ戻る</a>
+    </nav>
+  </main>
+</div>
+</body>
+</html>

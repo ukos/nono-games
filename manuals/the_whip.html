@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>THE WHIP Twelve Sessions マニュアル | NONO GAMES</title>
+<meta name="description" content="THE WHIP ― Twelve Sessions のプレイヤーマニュアル。">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icon-180.png">
+<style>
+  :root{
+    --bg:#0b0e17; --panel:#131826; --panel2:#0e1220; --line:#2a3242;
+    --ink:#ece6d6; --sub:#9aa7bd; --gold:#e8b030; --accent:#6aa0e0;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:#05070c}
+  body{
+    font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP",sans-serif;
+    color:var(--ink);
+  }
+  .wrap{
+    max-width:480px; margin:0 auto; min-height:100dvh;
+    background:var(--bg);
+    padding:calc(20px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));
+    box-shadow:0 0 0 1px #1a2132, 0 0 60px rgba(0,0,0,.8);
+  }
+  header{padding:10px 0 2px}
+  .brand{margin:0; font-size:12px; font-weight:700; letter-spacing:.16em; color:var(--sub)}
+  h1{margin:8px 0 0; font-size:25px; line-height:1.35}
+  h1 .sub{display:block; margin-top:3px; font-size:15px; font-weight:600; color:var(--gold); letter-spacing:.08em}
+  .rule{height:3px; background:linear-gradient(90deg,transparent,var(--line) 20%,var(--line) 80%,transparent); margin:18px 0 2px; border:0}
+  section{margin-top:26px}
+  section h2{
+    margin:0 0 10px; font-size:16px; line-height:1.5; color:var(--gold);
+    border-bottom:1px solid var(--line); padding-bottom:6px;
+  }
+  p{margin:0; font-size:14.5px; line-height:1.9}
+  ul,ol{margin:0; padding-left:1.45em}
+  li{font-size:14.5px; line-height:1.9; margin:2px 0}
+  .footlinks{margin-top:38px; display:flex; flex-direction:column; gap:14px}
+  .play-btn{
+    display:block; text-align:center; padding:14px 10px;
+    background:var(--panel); border:2px solid var(--gold); border-radius:12px;
+    color:var(--gold); font-weight:700; font-size:15px; text-decoration:none;
+  }
+  .back{display:block; text-align:center; color:var(--sub); font-size:13px; text-decoration:none; padding:6px}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+  <header>
+    <p class="brand">NONO GAMES マニュアル</p>
+    <h1>THE WHIP<span class="sub">Twelve Sessions</span></h1>
+  </header>
+  <hr class="rule">
+  <main>
+    <section>
+      <h2>① このゲームの目的</h2>
+      <p>あなたは連立政権の国会対策の要（ホイップ）です。4つの会派・全100議席をまとめ上げ、12の会期を乗り切って政権を任期の終わりまで維持することが目的です。</p>
+    </section>
+    <section>
+      <h2>② 遊び方の流れ</h2>
+      <ul>
+        <li>タイトル画面で「はじめから」を押すとゲームが始まります（セーブがある場合は「つづきから」も選べます）
+        </li>
+        <li>各会期では、まず審議する法案が提示されます
+        </li>
+        <li>採決の前に、根回しを1回だけ行えます（行わなくても採決できます）
+        </li>
+        <li>「採決する」を押すと、各会派の賛成議席が集計され、結果が表示されます
+        </li>
+        <li>「次の会期へ」で進み、これを第12会期まで繰り返します
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>③ 操作のしかた</h2>
+      <ul>
+        <li>根回しの対象にしたい会派のカードをタップして選びます（「公開討論」だけは対象を選ばずに使えます）
+        </li>
+        <li>根回しのボタンをタップすると実行されます。根回しは1会期に1回だけです
+        </li>
+        <li>画面上部の数字は、現在の会期・内閣支持率・財政余力です。各会派の賛成見込みは、画面のメーターと会派カードで確認できます
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>④ ルール</h2>
+      <ul>
+        <li>法案の可決には、全100議席のうち賛成51議席以上が必要です
+        </li>
+        <li>「重要法案」と表示された法案が否決されると大きな痛手です。重要法案の否決が通算2回になると、その時点で政権は崩壊します
+        </li>
+        <li>法案が可決されると内閣支持率は上がり、否決されると下がります
+        </li>
+        <li>会期のはじめに内閣支持率が30以下だと、法案の代わりに内閣不信任案が出されます。不信任案の採決で内閣を支持する議席が51に届かなければ可決となり、政権は総辞職します（否決できれば支持率は少し回復します）
+        </li>
+        <li>第12会期まで政権を維持できればクリアです
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>⑤ コツ・ヒント</h2>
+      <ul>
+        <li>根回しは4種類あります。「ポスト配分」は対象会派の忠誠を上げ、「付帯決議」は対象会派の反発を大きく下げますが他の会派の反発が少し上がります。「地元利益誘導」は財政余力を18消費して忠誠を上げます。「公開討論」は全会派の信頼と内閣支持率が上がりますが、4回目以降は効果が薄れます
+        </li>
+        <li>賛成見込みのメーターを見て、可決ライン（51議席）にあと少し届かない会派へ根回しすると効率的です
+        </li>
+        <li>財政余力は予算系の法案が可決されると少し回復します。「地元利益誘導」の使いどころは計画的に
+        </li>
+        <li>内閣支持率は賛成の出やすさにも影響します。30以下に近づいたら「公開討論」で立て直すのも手です
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>⑥ 補足</h2>
+      <ul>
+        <li>進行状況は自動で保存されます。途中で閉じても、タイトル画面の「つづきから」で再開できます
+        </li>
+        <li>セーブがある状態で「はじめから」を押すと、データが消えることの確認が3回表示されます。すべて了承した場合だけ、最初から始まります
+        </li>
+        <li>音は効果音のみです（BGMはありません）。タイトル画面とゲーム画面の「効果音 ON／OFF」ボタンで切り替えられます
+        </li>
+      </ul>
+    </section>
+    <nav class="footlinks">
+      <a class="play-btn" href="https://ukos.github.io/nono-the-whip-playground/">▶ ゲームで遊ぶ</a>
+      <a class="back" href="../index.html">ポータルへ戻る</a>
+    </nav>
+  </main>
+</div>
+</body>
+</html>
