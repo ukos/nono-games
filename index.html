@@ -56,7 +56,9 @@
   .cardlink{display:block; text-decoration:none; color:inherit}
   .scen{border-top:1px solid var(--line); padding:4px 14px 10px}
   .scen h3{margin:10px 0 2px; font-size:12px; font-weight:700; letter-spacing:.14em; color:var(--gold)}
-  .scen a{display:block; padding:8px 2px 9px; border-top:1px dashed #232b3d; text-decoration:none; color:var(--ink)}
+  .scen a{display:flex; align-items:flex-start; gap:10px; padding:8px 2px 9px; border-top:1px dashed #232b3d; text-decoration:none; color:var(--ink)}
+  .scen .tx{flex:1; min-width:0}
+  .scen .th{flex:0 0 auto; width:96px; height:auto; aspect-ratio:1170/658; object-fit:cover; border-radius:6px; border:1px solid var(--line); background:var(--panel2)}
   .scen .nm{font-size:13.5px; font-weight:700; line-height:1.45}
   .scen .ds{display:block; margin-top:2px; font-size:12px; line-height:1.65; color:var(--sub)}
   /* 横向き：左ペインにタイトルロゴ、右ペインの一覧だけがスクロールする */
@@ -204,14 +206,14 @@
     </a>
     <div class="scen">
       <h3>シナリオ</h3>
-      <a href="https://ukos.github.io/nono-knot-town-playground/?scenario=bakumatsu_port_v01"><span class="nm">幕末・霧の湊</span><span class="ds">霧の湊町で、新撰会・長州廻船組・黒船商館の三つ巴が結び目を動かす。</span></a>
-      <a href="https://ukos.github.io/nono-knot-town-playground/?scenario=ancient_china_riverport_v01"><span class="nm">霧河の津・交差する舟影</span><span class="ds">古代中国の川湊で、舟行・鎮守府・西域商館の思惑が交差する。</span></a>
-      <a href="https://ukos.github.io/nono-knot-town-playground/?scenario=near_future_cyberport_v01"><span class="nm">霧港ネオン・交錯する航跡</span><span class="ds">ネオンの光る近未来の港で、荷役組合・保安局・通商院がせめぎ合う。</span></a>
-      <a href="https://ukos.github.io/nono-knot-town-playground/?scenario=sengoku_port_v01"><span class="nm">戦国・霧潮の自由湊</span><span class="ds">戦国の自由湊で、会合衆・廻船問屋・南蛮商館が結び目を競う。</span></a>
-      <a href="https://ukos.github.io/nono-knot-town-playground/?scenario=nuizuki_academy_v01"><span class="nm">縫月学園・放課後の結び目</span><span class="ds">放課後の学園で、白章会・鉄線連・灯台座の三団体が結び合う。</span></a>
-      <a href="https://ukos.github.io/nono-knot-town-playground/?scenario=tsuzuri_town_v01"><span class="nm">綴り町・提灯の結び目</span><span class="ds">提灯の灯る町内会。川端組・坂上組・新町組の義理の結び目。</span></a>
-      <a href="https://ukos.github.io/nono-knot-town-playground/?scenario=koutou_six_lights_v01"><span class="nm">紅灯町・六つの灯</span><span class="ds">六つの勢力が灯を競う紅灯町。入り組んだ結び目が渦巻く。</span></a>
-      <a href="https://ukos.github.io/nono-knot-town-playground/?scenario=shirotsume_romance_v01"><span class="nm">白詰学園・放課後の恋文</span><span class="ds">白詰学園の放課後。恋文が、生徒たちの結び目をそっと動かす。</span></a>
+      <a href="https://ukos.github.io/nono-knot-town-playground/?scenario=bakumatsu_port_v01"><span class="tx"><span class="nm">幕末・霧の湊</span><span class="ds">霧の湊町で、新撰会・長州廻船組・黒船商館の三つ巴が結び目を動かす。</span></span><img class="th" src="assets/scen-kt-bakumatsu.jpg" alt=""></a>
+      <a href="https://ukos.github.io/nono-knot-town-playground/?scenario=ancient_china_riverport_v01"><span class="tx"><span class="nm">霧河の津・交差する舟影</span><span class="ds">古代中国の川湊で、舟行・鎮守府・西域商館の思惑が交差する。</span></span><img class="th" src="assets/scen-kt-ancient-china.jpg" alt=""></a>
+      <a href="https://ukos.github.io/nono-knot-town-playground/?scenario=near_future_cyberport_v01"><span class="tx"><span class="nm">霧港ネオン・交錯する航跡</span><span class="ds">ネオンの光る近未来の港で、荷役組合・保安局・通商院がせめぎ合う。</span></span><img class="th" src="assets/scen-kt-cyberpunk.jpg" alt=""></a>
+      <a href="https://ukos.github.io/nono-knot-town-playground/?scenario=sengoku_port_v01"><span class="tx"><span class="nm">戦国・霧潮の自由湊</span><span class="ds">戦国の自由湊で、会合衆・廻船問屋・南蛮商館が結び目を競う。</span></span><img class="th" src="assets/scen-kt-sengoku.jpg" alt=""></a>
+      <a href="https://ukos.github.io/nono-knot-town-playground/?scenario=nuizuki_academy_v01"><span class="tx"><span class="nm">縫月学園・放課後の結び目</span><span class="ds">放課後の学園で、白章会・鉄線連・灯台座の三団体が結び合う。</span></span><img class="th" src="assets/scen-kt-academy.jpg" alt=""></a>
+      <a href="https://ukos.github.io/nono-knot-town-playground/?scenario=tsuzuri_town_v01"><span class="tx"><span class="nm">綴り町・提灯の結び目</span><span class="ds">提灯の灯る町内会。川端組・坂上組・新町組の義理の結び目。</span></span><img class="th" src="assets/scen-kt-chonaikai.jpg" alt=""></a>
+      <a href="https://ukos.github.io/nono-knot-town-playground/?scenario=koutou_six_lights_v01"><span class="tx"><span class="nm">紅灯町・六つの灯</span><span class="ds">六つの勢力が灯を競う紅灯町。入り組んだ結び目が渦巻く。</span></span><img class="th" src="assets/scen-kt-kabukicho.jpg" alt=""></a>
+      <a href="https://ukos.github.io/nono-knot-town-playground/?scenario=shirotsume_romance_v01"><span class="tx"><span class="nm">白詰学園・放課後の恋文</span><span class="ds">白詰学園の放課後。恋文が、生徒たちの結び目をそっと動かす。</span></span><img class="th" src="assets/scen-kt-shirotsume.jpg" alt=""></a>
     </div>
   </div>
 
@@ -226,16 +228,16 @@
     </a>
     <div class="scen">
       <h3>シナリオ</h3>
-      <a href="https://ukos.github.io/nono-knot-realms-playground/?scenario=genpei_v01"><span class="nm">源平合戦 ― 治承・寿永の乱</span><span class="ds">1180年から60か月。平家・鎌倉・木曾義仲・奥州藤原氏の4勢力で争乱を戦う。</span></a>
-      <a href="https://ukos.github.io/nono-knot-realms-playground/?scenario=sengoku_v01"><span class="nm">戦国時代 ― 覇王の夜明けと群雄割拠</span><span class="ds">1560年、桶狭間の直後から96か月。織田・徳川・今川・武田・上杉・北条の6勢力。</span></a>
-      <a href="https://ukos.github.io/nono-knot-realms-playground/?scenario=rome_caesar_v01"><span class="nm">古代ローマ：カエサル ― ルビコンの決断と共和政の黄昏</span><span class="ds">紀元前49年から60か月。カエサル派と元老院派、共和政を懸けた内乱。</span></a>
-      <a href="https://ukos.github.io/nono-knot-realms-playground/?scenario=rome_augustus_v01"><span class="nm">古代ローマ：アウグストゥス ― 三頭政治の相克と帝政への道</span><span class="ds">紀元前44年から84ターン。三頭政治の同盟がほどけていく過程を戦う。</span></a>
-      <a href="https://ukos.github.io/nono-knot-realms-playground/?scenario=rome_nero_v01"><span class="nm">古代ローマ：ネロと四皇帝（68–69年）</span><span class="ds">68年から24か月。皇帝が次々と替わる、最も慌ただしい内乱。</span></a>
-      <a href="https://ukos.github.io/nono-knot-realms-playground/?scenario=rome_five_emperors_v01"><span class="nm">古代ローマ：五賢帝</span><span class="ds">96年から56ターン。指名で後継をつなぐ安定を守りきる「守り」のシナリオ。</span></a>
-      <a href="https://ukos.github.io/nono-knot-realms-playground/?scenario=rome_constantine_v01"><span class="nm">古代ローマ：コンスタンティヌス</span><span class="ds">306年から72ターン。四帝分治の崩壊から、帝国の再統一へ。</span></a>
-      <a href="https://ukos.github.io/nono-knot-realms-playground/?scenario=age_of_discovery_v01"><span class="nm">大航海時代</span><span class="ds">1492年から50ターン。ポルトガル・スペインなど6勢力で香辛料の航路を争う。</span></a>
-      <a href="https://ukos.github.io/nono-knot-realms-playground/?scenario=mongol_v01"><span class="nm">モンゴル帝国</span><span class="ds">1206年から55ターン。統一と急拡大の果てに、一族のウルスが分立していく。</span></a>
-      <a href="https://ukos.github.io/nono-knot-realms-playground/?scenario=world_war_era_v01"><span class="nm">第二次世界大戦前後</span><span class="ds">1939年9月から72ターン。合衆国・大英帝国・ソ連・大日本帝国・自由フランスの5勢力。</span></a>
+      <a href="https://ukos.github.io/nono-knot-realms-playground/?scenario=genpei_v01"><span class="tx"><span class="nm">源平合戦 ― 治承・寿永の乱</span><span class="ds">1180年から60か月。平家・鎌倉・木曾義仲・奥州藤原氏の4勢力で争乱を戦う。</span></span><img class="th" src="assets/scen-kr-genpei.jpg" alt=""></a>
+      <a href="https://ukos.github.io/nono-knot-realms-playground/?scenario=sengoku_v01"><span class="tx"><span class="nm">戦国時代 ― 覇王の夜明けと群雄割拠</span><span class="ds">1560年、桶狭間の直後から96か月。織田・徳川・今川・武田・上杉・北条の6勢力。</span></span><img class="th" src="assets/scen-kr-sengoku.jpg" alt=""></a>
+      <a href="https://ukos.github.io/nono-knot-realms-playground/?scenario=rome_caesar_v01"><span class="tx"><span class="nm">古代ローマ：カエサル ― ルビコンの決断と共和政の黄昏</span><span class="ds">紀元前49年から60か月。カエサル派と元老院派、共和政を懸けた内乱。</span></span><img class="th" src="assets/scen-kr-rome-caesar.jpg" alt=""></a>
+      <a href="https://ukos.github.io/nono-knot-realms-playground/?scenario=rome_augustus_v01"><span class="tx"><span class="nm">古代ローマ：アウグストゥス ― 三頭政治の相克と帝政への道</span><span class="ds">紀元前44年から84ターン。三頭政治の同盟がほどけていく過程を戦う。</span></span><img class="th" src="assets/scen-kr-rome-augustus.jpg" alt=""></a>
+      <a href="https://ukos.github.io/nono-knot-realms-playground/?scenario=rome_nero_v01"><span class="tx"><span class="nm">古代ローマ：ネロと四皇帝（68–69年）</span><span class="ds">68年から24か月。皇帝が次々と替わる、最も慌ただしい内乱。</span></span><img class="th" src="assets/scen-kr-rome-nero.jpg" alt=""></a>
+      <a href="https://ukos.github.io/nono-knot-realms-playground/?scenario=rome_five_emperors_v01"><span class="tx"><span class="nm">古代ローマ：五賢帝</span><span class="ds">96年から56ターン。指名で後継をつなぐ安定を守りきる「守り」のシナリオ。</span></span><img class="th" src="assets/scen-kr-rome-five-emperors.jpg" alt=""></a>
+      <a href="https://ukos.github.io/nono-knot-realms-playground/?scenario=rome_constantine_v01"><span class="tx"><span class="nm">古代ローマ：コンスタンティヌス</span><span class="ds">306年から72ターン。四帝分治の崩壊から、帝国の再統一へ。</span></span><img class="th" src="assets/scen-kr-rome-constantine.jpg" alt=""></a>
+      <a href="https://ukos.github.io/nono-knot-realms-playground/?scenario=age_of_discovery_v01"><span class="tx"><span class="nm">大航海時代</span><span class="ds">1492年から50ターン。ポルトガル・スペインなど6勢力で香辛料の航路を争う。</span></span><img class="th" src="assets/scen-kr-age-of-discovery.jpg" alt=""></a>
+      <a href="https://ukos.github.io/nono-knot-realms-playground/?scenario=mongol_v01"><span class="tx"><span class="nm">モンゴル帝国</span><span class="ds">1206年から55ターン。統一と急拡大の果てに、一族のウルスが分立していく。</span></span><img class="th" src="assets/scen-kr-mongol.jpg" alt=""></a>
+      <a href="https://ukos.github.io/nono-knot-realms-playground/?scenario=world_war_era_v01"><span class="tx"><span class="nm">第二次世界大戦前後</span><span class="ds">1939年9月から72ターン。合衆国・大英帝国・ソ連・大日本帝国・自由フランスの5勢力。</span></span><img class="th" src="assets/scen-kr-world-war-era.jpg" alt=""></a>
     </div>
   </div>
 
@@ -344,10 +346,10 @@
     </a>
     <div class="scen">
       <h3>シナリオ</h3>
-      <a href="https://ukos.github.io/nono-border-blade-playground/?scenario=bakumatsu_port_v01"><span class="nm">幕末・霧の湊</span><span class="ds">霧の湊を駆け、新撰会・長州廻船組・黒船商館の境界を切り拓く。</span></a>
-      <a href="https://ukos.github.io/nono-border-blade-playground/?scenario=ancient_china_riverport_v01"><span class="nm">霧河の津・交差する舟影</span><span class="ds">古代中国の川湊で、舟影の交わる境界を進む。</span></a>
-      <a href="https://ukos.github.io/nono-border-blade-playground/?scenario=near_future_cyberport_v01"><span class="nm">霧港ネオン・交錯する航跡</span><span class="ds">ネオンの霧港で、航跡の交錯する境界を進む。</span></a>
-      <a href="https://ukos.github.io/nono-border-blade-playground/?scenario=sengoku_port_v01"><span class="nm">戦国・霧潮の自由湊</span><span class="ds">戦国の自由湊で、霧潮の境界を切り拓く。</span></a>
+      <a href="https://ukos.github.io/nono-border-blade-playground/?scenario=bakumatsu_port_v01"><span class="tx"><span class="nm">幕末・霧の湊</span><span class="ds">霧の湊を駆け、新撰会・長州廻船組・黒船商館の境界を切り拓く。</span></span><img class="th" src="assets/scen-bb-bakumatsu.jpg" alt=""></a>
+      <a href="https://ukos.github.io/nono-border-blade-playground/?scenario=ancient_china_riverport_v01"><span class="tx"><span class="nm">霧河の津・交差する舟影</span><span class="ds">古代中国の川湊で、舟影の交わる境界を進む。</span></span><img class="th" src="assets/scen-bb-ancient-china.jpg" alt=""></a>
+      <a href="https://ukos.github.io/nono-border-blade-playground/?scenario=near_future_cyberport_v01"><span class="tx"><span class="nm">霧港ネオン・交錯する航跡</span><span class="ds">ネオンの霧港で、航跡の交錯する境界を進む。</span></span><img class="th" src="assets/scen-bb-cyberpunk.jpg" alt=""></a>
+      <a href="https://ukos.github.io/nono-border-blade-playground/?scenario=sengoku_port_v01"><span class="tx"><span class="nm">戦国・霧潮の自由湊</span><span class="ds">戦国の自由湊で、霧潮の境界を切り拓く。</span></span><img class="th" src="assets/scen-bb-sengoku.jpg" alt=""></a>
     </div>
   </div>
 
