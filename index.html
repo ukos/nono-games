@@ -38,14 +38,14 @@
   .lead{margin:8px auto 0; font-size:12.5px; color:var(--sub); line-height:1.7; max-width:340px}
   .rule{height:3px; background:linear-gradient(90deg,transparent,var(--line) 20%,var(--line) 80%,transparent); margin:20px 0 4px; border:0}
   .card{
-    display:flex; text-decoration:none; color:var(--ink);
+    display:flex; flex-direction:column; text-decoration:none; color:var(--ink);
     background:var(--panel); border:2px solid var(--line); border-radius:14px;
     overflow:hidden; margin:14px 0;
   }
   .card:active{border-color:var(--gold)}
   .card img{
-    display:block; flex:0 0 33.3333%; width:33.3333%; height:auto;
-    align-self:center; background:var(--panel2);
+    display:block; width:100%; height:auto;
+    background:var(--panel2);
   }
   .card .body{flex:1; min-width:0; padding:12px 14px 14px}
   .card h2{margin:0; font-size:17px; line-height:1.35; text-align:left}
@@ -53,6 +53,29 @@
   .card p{margin:6px 0 0; font-size:13px; line-height:1.7; color:var(--sub); text-align:left}
   .cat{margin:28px 2px 0; font-size:14px; font-weight:700; letter-spacing:.16em; color:var(--gold)}
   .cat:first-of-type{margin-top:10px}
+  .cardlink{display:block; text-decoration:none; color:inherit}
+  .scen{border-top:1px solid var(--line); padding:4px 14px 10px}
+  .scen h3{margin:10px 0 2px; font-size:12px; font-weight:700; letter-spacing:.14em; color:var(--gold)}
+  .scen a{display:block; padding:8px 2px 9px; border-top:1px dashed #232b3d; text-decoration:none; color:var(--ink)}
+  .scen .nm{font-size:13.5px; font-weight:700; line-height:1.45}
+  .scen .ds{display:block; margin-top:2px; font-size:12px; line-height:1.65; color:var(--sub)}
+  /* 横向き：左ペインにタイトルロゴ、右ペインの一覧だけがスクロールする */
+  @media (orientation:landscape){
+    .wrap{
+      max-width:none; height:100dvh; min-height:0; display:flex; align-items:stretch;
+      padding:0; box-shadow:none;
+    }
+    header{
+      flex:0 0 auto; align-self:center; text-align:center;
+      padding:16px 0 16px calc(28px + env(safe-area-inset-left));
+    }
+    header .logo{width:min(26vw, 280px)}
+    header .lead{max-width:260px}
+    .main{
+      flex:1; min-width:0; overflow-y:auto;
+      padding:calc(16px + env(safe-area-inset-top)) calc(28px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) 26px;
+    }
+  }
   .play{display:none}
   footer{margin-top:26px; text-align:center; color:var(--sub); font-size:11.5px; line-height:1.8}
 </style>
@@ -65,6 +88,7 @@
     <p class="subtitle">すべての世界への入口</p>
     <p class="lead">タップすると、そのままゲームが始まります。</p>
   </header>
+  <main class="main">
 
   <hr class="rule">
 
@@ -169,23 +193,51 @@
     </div>
   </a>
 
-  <a class="card" href="https://ukos.github.io/nono-knot-town-playground/">
+  <div class="card has-scen">
+    <a class="cardlink" href="https://ukos.github.io/nono-knot-town-playground/">
     <img src="assets/logo-knot-town.jpg" alt="KNOT TOWN — Where AI Lives ロゴ">
     <div class="body">
       <h2>KNOT TOWN<span class="sub">Where AI Lives</span></h2>
       <p>住人たちが勝手に結び、ほどけ、裏切る自律の街。1日に1手だけ、結び目に触れる観察と介入のシミュレーション。</p>
       <span class="play">▶ あそぶ</span>
     </div>
-  </a>
+    </a>
+    <div class="scen">
+      <h3>シナリオ</h3>
+      <a href="https://ukos.github.io/nono-knot-town-playground/?scenario=bakumatsu_port_v01"><span class="nm">幕末・霧の湊</span><span class="ds">霧の湊町で、新撰会・長州廻船組・黒船商館の三つ巴が結び目を動かす。</span></a>
+      <a href="https://ukos.github.io/nono-knot-town-playground/?scenario=ancient_china_riverport_v01"><span class="nm">霧河の津・交差する舟影</span><span class="ds">古代中国の川湊で、舟行・鎮守府・西域商館の思惑が交差する。</span></a>
+      <a href="https://ukos.github.io/nono-knot-town-playground/?scenario=near_future_cyberport_v01"><span class="nm">霧港ネオン・交錯する航跡</span><span class="ds">ネオンの光る近未来の港で、荷役組合・保安局・通商院がせめぎ合う。</span></a>
+      <a href="https://ukos.github.io/nono-knot-town-playground/?scenario=sengoku_port_v01"><span class="nm">戦国・霧潮の自由湊</span><span class="ds">戦国の自由湊で、会合衆・廻船問屋・南蛮商館が結び目を競う。</span></a>
+      <a href="https://ukos.github.io/nono-knot-town-playground/?scenario=nuizuki_academy_v01"><span class="nm">縫月学園・放課後の結び目</span><span class="ds">放課後の学園で、白章会・鉄線連・灯台座の三団体が結び合う。</span></a>
+      <a href="https://ukos.github.io/nono-knot-town-playground/?scenario=tsuzuri_town_v01"><span class="nm">綴り町・提灯の結び目</span><span class="ds">提灯の灯る町内会。川端組・坂上組・新町組の義理の結び目。</span></a>
+      <a href="https://ukos.github.io/nono-knot-town-playground/?scenario=koutou_six_lights_v01"><span class="nm">紅灯町・六つの灯</span><span class="ds">六つの勢力が灯を競う紅灯町。入り組んだ結び目が渦巻く。</span></a>
+      <a href="https://ukos.github.io/nono-knot-town-playground/?scenario=shirotsume_romance_v01"><span class="nm">白詰学園・放課後の恋文</span><span class="ds">白詰学園の放課後。恋文が、生徒たちの結び目をそっと動かす。</span></a>
+    </div>
+  </div>
 
-  <a class="card" href="https://ukos.github.io/nono-knot-realms-playground/">
+  <div class="card has-scen">
+    <a class="cardlink" href="https://ukos.github.io/nono-knot-realms-playground/">
     <img src="assets/knot-realms-logo.jpg" alt="KNOT REALMS — Thrones in Flux ロゴ">
     <div class="body">
       <h2>KNOT REALMS<span class="sub">Thrones in Flux</span></h2>
-      <p>勢力の長となり、家臣の忠誠と野心を読みながら領地を広げる歴史戦略シミュレーション。謀反も寝返りも、家臣の心が決める。源平合戦・戦国時代・古代ローマ（カエサル編・アウグストゥス編・ネロ編・五賢帝編・コンスタンティヌス編）・大航海時代・モンゴル帝国・第二次世界大戦前後の10シナリオが遊べます。タイトルや地図の背景、領地ごとの絵も入りました。全10シナリオに、正式な報せと人物のセリフが入りました。攻め続ければ城は落ち、結び続けなければ同盟はほどける。勢力図は最後まで動き続けます。</p>
+      <p>勢力の長となり、家臣の忠誠と野心を読みながら領地を広げる歴史戦略シミュレーション。謀反も寝返りも、家臣の心が決める。</p>
       <span class="play">▶ あそぶ</span>
     </div>
-  </a>
+    </a>
+    <div class="scen">
+      <h3>シナリオ</h3>
+      <a href="https://ukos.github.io/nono-knot-realms-playground/?scenario=genpei_v01"><span class="nm">源平合戦 ― 治承・寿永の乱</span><span class="ds">1180年から60か月。平家・鎌倉・木曾義仲・奥州藤原氏の4勢力で争乱を戦う。</span></a>
+      <a href="https://ukos.github.io/nono-knot-realms-playground/?scenario=sengoku_v01"><span class="nm">戦国時代 ― 覇王の夜明けと群雄割拠</span><span class="ds">1560年、桶狭間の直後から96か月。織田・徳川・今川・武田・上杉・北条の6勢力。</span></a>
+      <a href="https://ukos.github.io/nono-knot-realms-playground/?scenario=rome_caesar_v01"><span class="nm">古代ローマ：カエサル ― ルビコンの決断と共和政の黄昏</span><span class="ds">紀元前49年から60か月。カエサル派と元老院派、共和政を懸けた内乱。</span></a>
+      <a href="https://ukos.github.io/nono-knot-realms-playground/?scenario=rome_augustus_v01"><span class="nm">古代ローマ：アウグストゥス ― 三頭政治の相克と帝政への道</span><span class="ds">紀元前44年から84ターン。三頭政治の同盟がほどけていく過程を戦う。</span></a>
+      <a href="https://ukos.github.io/nono-knot-realms-playground/?scenario=rome_nero_v01"><span class="nm">古代ローマ：ネロと四皇帝（68–69年）</span><span class="ds">68年から24か月。皇帝が次々と替わる、最も慌ただしい内乱。</span></a>
+      <a href="https://ukos.github.io/nono-knot-realms-playground/?scenario=rome_five_emperors_v01"><span class="nm">古代ローマ：五賢帝</span><span class="ds">96年から56ターン。指名で後継をつなぐ安定を守りきる「守り」のシナリオ。</span></a>
+      <a href="https://ukos.github.io/nono-knot-realms-playground/?scenario=rome_constantine_v01"><span class="nm">古代ローマ：コンスタンティヌス</span><span class="ds">306年から72ターン。四帝分治の崩壊から、帝国の再統一へ。</span></a>
+      <a href="https://ukos.github.io/nono-knot-realms-playground/?scenario=age_of_discovery_v01"><span class="nm">大航海時代</span><span class="ds">1492年から50ターン。ポルトガル・スペインなど6勢力で香辛料の航路を争う。</span></a>
+      <a href="https://ukos.github.io/nono-knot-realms-playground/?scenario=mongol_v01"><span class="nm">モンゴル帝国</span><span class="ds">1206年から55ターン。統一と急拡大の果てに、一族のウルスが分立していく。</span></a>
+      <a href="https://ukos.github.io/nono-knot-realms-playground/?scenario=world_war_era_v01"><span class="nm">第二次世界大戦前後</span><span class="ds">1939年9月から72ターン。合衆国・大英帝国・ソ連・大日本帝国・自由フランスの5勢力。</span></a>
+    </div>
+  </div>
 
   <h2 class="cat">パズルと推理</h2>
 
@@ -281,14 +333,23 @@
     </div>
   </a>
 
-  <a class="card" href="https://ukos.github.io/nono-border-blade-playground/">
+  <div class="card has-scen">
+    <a class="cardlink" href="https://ukos.github.io/nono-border-blade-playground/">
     <img src="assets/logo-border-blade.jpg" alt="BORDER BLADE — Turf &amp; Edge ロゴ">
     <div class="body">
       <h2>BORDER BLADE<span class="sub">Turf &amp; Edge</span></h2>
-      <p>誰も殺さず、境界を切り拓く刀剣メトロイドヴァニア。カートリッジは幕末「霧の湊」、古代中国「霧河の津」、近未来「霧港ネオン」、戦国「霧潮の自由湊」の4本を切り替えて遊べる。峰打ち・助太刀・通報阻止が勢力図を動かし、9つの証を集めて最深部を目指す。</p>
+      <p>誰も殺さず、境界を切り拓く刀剣メトロイドヴァニア。峰打ち・助太刀・通報阻止が勢力図を動かし、9つの証を集めて最深部を目指す。</p>
       <span class="play">▶ あそぶ</span>
     </div>
-  </a>
+    </a>
+    <div class="scen">
+      <h3>シナリオ</h3>
+      <a href="https://ukos.github.io/nono-border-blade-playground/?scenario=bakumatsu_port_v01"><span class="nm">幕末・霧の湊</span><span class="ds">霧の湊を駆け、新撰会・長州廻船組・黒船商館の境界を切り拓く。</span></a>
+      <a href="https://ukos.github.io/nono-border-blade-playground/?scenario=ancient_china_riverport_v01"><span class="nm">霧河の津・交差する舟影</span><span class="ds">古代中国の川湊で、舟影の交わる境界を進む。</span></a>
+      <a href="https://ukos.github.io/nono-border-blade-playground/?scenario=near_future_cyberport_v01"><span class="nm">霧港ネオン・交錯する航跡</span><span class="ds">ネオンの霧港で、航跡の交錯する境界を進む。</span></a>
+      <a href="https://ukos.github.io/nono-border-blade-playground/?scenario=sengoku_port_v01"><span class="nm">戦国・霧潮の自由湊</span><span class="ds">戦国の自由湊で、霧潮の境界を切り拓く。</span></a>
+    </div>
+  </div>
 
   <h2 class="cat">仕事を遊ぶ</h2>
 
@@ -426,6 +487,7 @@
     NONO GAMES<br>
     ブラウザですぐに遊べます（インストール不要）
   </footer>
+  </main>
 </div>
 </body>
 </html>
