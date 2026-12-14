@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HURRY UP!! Rush Hour Survival マニュアル | NONO GAMES</title>
+<meta name="description" content="HURRY UP!! ― Rush Hour Survival のプレイヤーマニュアル。">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icon-180.png">
+<style>
+  :root{
+    --bg:#0b0e17; --panel:#131826; --panel2:#0e1220; --line:#2a3242;
+    --ink:#ece6d6; --sub:#9aa7bd; --gold:#e8b030; --accent:#6aa0e0;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:#05070c}
+  body{
+    font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP",sans-serif;
+    color:var(--ink);
+  }
+  .wrap{
+    max-width:480px; margin:0 auto; min-height:100dvh;
+    background:var(--bg);
+    padding:calc(20px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));
+    box-shadow:0 0 0 1px #1a2132, 0 0 60px rgba(0,0,0,.8);
+  }
+  header{padding:10px 0 2px}
+  .brand{margin:0; font-size:12px; font-weight:700; letter-spacing:.16em; color:var(--sub)}
+  h1{margin:8px 0 0; font-size:25px; line-height:1.35}
+  h1 .sub{display:block; margin-top:3px; font-size:15px; font-weight:600; color:var(--gold); letter-spacing:.08em}
+  .rule{height:3px; background:linear-gradient(90deg,transparent,var(--line) 20%,var(--line) 80%,transparent); margin:18px 0 2px; border:0}
+  section{margin-top:26px}
+  section h2{
+    margin:0 0 10px; font-size:16px; line-height:1.5; color:var(--gold);
+    border-bottom:1px solid var(--line); padding-bottom:6px;
+  }
+  p{margin:0; font-size:14.5px; line-height:1.9}
+  ul,ol{margin:0; padding-left:1.45em}
+  li{font-size:14.5px; line-height:1.9; margin:2px 0}
+  .footlinks{margin-top:38px; display:flex; flex-direction:column; gap:14px}
+  .play-btn{
+    display:block; text-align:center; padding:14px 10px;
+    background:var(--panel); border:2px solid var(--gold); border-radius:12px;
+    color:var(--gold); font-weight:700; font-size:15px; text-decoration:none;
+  }
+  .back{display:block; text-align:center; color:var(--sub); font-size:13px; text-decoration:none; padding:6px}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+  <header>
+    <p class="brand">NONO GAMES マニュアル</p>
+    <h1>HURRY UP!!<span class="sub">Rush Hour Survival</span></h1>
+  </header>
+  <hr class="rule">
+  <main>
+    <section>
+      <h2>① このゲームの目的</h2>
+      <p>毎朝9時の始業に間に合うよう、電車を乗り継いで勤務地へ向かう通勤シミュレーションです。遅延・運休・満員電車を相手に、ルート選びと体力・ストレスの管理で月曜から金曜までの1週間を乗り切ります。金曜の夜は、終電までに帰宅する「帰宅編」もあります。</p>
+    </section>
+    <section>
+      <h2>② 遊び方の流れ</h2>
+      <ul>
+        <li>タイトル画面で「はじめから」を押します（最初のタップでは音楽が鳴るだけで、もう一度押すと始まります）
+        </li>
+        <li>定期券を発行します：自宅と勤務地の組み合わせ（全8通り）から1つ選びます。最初は「元山 ←→ 春日」がおすすめです
+        </li>
+        <li>前夜：寝る時刻（22:30／23:30／1:00）を決め、持ち物を2つまで選びます
+        </li>
+        <li>朝：出発時刻（早め／いつも通り／ギリギリ）を選んで家を出ます
+        </li>
+        <li>駅では、電車・バス・徒歩・タクシーの候補が到着予測つきで並びます。★印が最速の候補です。乗り継いで勤務地の最寄り駅まで行き、最後は歩いて（または走って）会社へ向かいます
+        </li>
+        <li>9:00までに着けば定時、ギリギリなら「滑り込み」、過ぎれば遅刻です。1日の結果が表示され、翌日へ進みます
+        </li>
+        <li>金曜日の夜は帰宅編です：退勤時刻を選び、終電の接続に間に合うよう帰ります。途中で寄り道もできます
+        </li>
+        <li>金曜の夜が終わると、1週間の評価（S〜Dのランク）が確定します
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>③ 操作のしかた</h2>
+      <ul>
+        <li>操作はすべてボタン（選択肢）をタップするだけです
+        </li>
+        <li>乗車中は「次の駅で降りる」と「早送り」が使えます
+        </li>
+        <li>発車ベルが鳴った直後は「駆け込む」か「見送る」かを選べます。駆け込みは成功すれば1本早い電車に乗れますが、失敗するとストレスが増えます
+        </li>
+        <li>画面右上のメニュー（☰）から、3D路線図の表示、BGMのオン・オフ、この週のやり直しができます
+        </li>
+        <li>♪ボタンで音楽と効果音をまとめてオン・オフできます
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>④ ルール</h2>
+      <ul>
+        <li>始業は9:00です。標準ルート＋「いつも通り」の出発で8:45に着く想定で、余裕は15分しかありません
+        </li>
+        <li>どうやっても9:00に間に合わないと分かった時点で「THE END」（遅刻確定）になります。そのまま会社へ向かうことはできますが、遅刻の分数は記録されます
+        </li>
+        <li>満員電車は乗車率が高いほどストレスが増え、体力も削れます。ストレスがたまると体調が悪くなり、車内で気分が悪くなって途中下車させられることもあります
+        </li>
+        <li>体調は、前夜の寝る時刻と前日のストレスで決まります。夜更かしは体力少なめ・体調を崩しやすく、悪すぎるとその日は欠勤になることもあります
+        </li>
+        <li>定期の経由に入っている路線は運賃無料です。経由外の路線へ迂回すると運賃が「今週の支出」に加わります。ただし定期の路線が運休して振替輸送が出ている間は、振替先の運賃も無料です
+        </li>
+        <li>雨の日に傘がないと、濡れて走るか、コンビニで傘を買う（600円）ことになります
+        </li>
+        <li>座ったまま居眠りすると、降りる駅を乗り過ごして終点まで運ばれる「DEAD END」になることがあります。戻りの電車があるかどうかが勝負です
+        </li>
+        <li>金曜の夜に終電の接続を逃すと THE END です。タクシーで帰る（高額ですがその夜に帰れます）か、カプセルホテルで一泊（4,500円、体力は回復しますが帰宅できなかった扱い）かを選びます
+        </li>
+        <li>その週に遅刻があると、金曜は21:00までの「挽回残業」が入り、寄り道はほぼできません
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>⑤ コツ・ヒント</h2>
+      <ul>
+        <li>迷ったら★印の候補が最速です。ただし乗車率も見ましょう。少し遅い空いた電車が、結果的に体力とストレスを守ることがあります
+        </li>
+        <li>遅延・運休の知らせ（スマホ通知と駅の放送）が来たら、早めに迂回へ切り替えるのが鉄則です。「様子を見る（3分）」で続報を待つ手もあります
+        </li>
+        <li>一部のJR線にはグリーン車（+980円）があります。座れてストレスも減るので、長距離の日や体調の悪い日に効きます
+        </li>
+        <li>持ち物は天気予報で選びましょう。雨なら傘、汗だくになりそうな日は着替え、混みそうな日はイヤホン（車内のストレス増加が2割減ります）
+        </li>
+        <li>金曜の夜は「最終接続まであと◯分」がすべてです。寄り道は30分単位で、閉店時刻にも注意してください。お酒の飲みすぎは酩酊度が上がり、逆方向に乗ったり乗り過ごしたりします。「車内では立っている」にしておくと乗り過ごしにくくなります
+        </li>
+        <li>しっかり残業（20:30退勤）は週評価にプラスですが、寄り道は1回が限度です
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>⑥ 補足</h2>
+      <ul>
+        <li>進行状況は自動で保存されます。タイトル画面の「つづきから」で再開できます。「新しい週を始める」は、今の定期のまま、保存中の週を消して新しい週を始めます
+        </li>
+        <li>通勤ルートは全8通りです：元山←→浅草（入門）／元山←→春日／浦和←→蔵前／元山←→神楽坂／横須賀←→春日／元山←→歌舞伎町／富津←→蔵前／東浪見←→蔵前（最長・最難関）
+        </li>
+        <li>金曜の夜の結果画面では、帰宅時刻と最終接続までの余裕、その夜の支出の内訳、ストレスの推移がまとめて見られます
+        </li>
+      </ul>
+    </section>
+    <nav class="footlinks">
+      <a class="play-btn" href="https://ukos.github.io/nono-hurry-up-playground/">▶ ゲームで遊ぶ</a>
+      <a class="back" href="../index.html">ポータルへ戻る</a>
+    </nav>
+  </main>
+</div>
+</body>
+</html>

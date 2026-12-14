@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BORDER BLADE Turf &amp; Edge マニュアル | NONO GAMES</title>
+<meta name="description" content="BORDER BLADE ― Turf &amp; Edge のプレイヤーマニュアル。">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icon-180.png">
+<style>
+  :root{
+    --bg:#0b0e17; --panel:#131826; --panel2:#0e1220; --line:#2a3242;
+    --ink:#ece6d6; --sub:#9aa7bd; --gold:#e8b030; --accent:#6aa0e0;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:#05070c}
+  body{
+    font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP",sans-serif;
+    color:var(--ink);
+  }
+  .wrap{
+    max-width:480px; margin:0 auto; min-height:100dvh;
+    background:var(--bg);
+    padding:calc(20px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));
+    box-shadow:0 0 0 1px #1a2132, 0 0 60px rgba(0,0,0,.8);
+  }
+  header{padding:10px 0 2px}
+  .brand{margin:0; font-size:12px; font-weight:700; letter-spacing:.16em; color:var(--sub)}
+  h1{margin:8px 0 0; font-size:25px; line-height:1.35}
+  h1 .sub{display:block; margin-top:3px; font-size:15px; font-weight:600; color:var(--gold); letter-spacing:.08em}
+  .rule{height:3px; background:linear-gradient(90deg,transparent,var(--line) 20%,var(--line) 80%,transparent); margin:18px 0 2px; border:0}
+  section{margin-top:26px}
+  section h2{
+    margin:0 0 10px; font-size:16px; line-height:1.5; color:var(--gold);
+    border-bottom:1px solid var(--line); padding-bottom:6px;
+  }
+  p{margin:0; font-size:14.5px; line-height:1.9}
+  ul,ol{margin:0; padding-left:1.45em}
+  li{font-size:14.5px; line-height:1.9; margin:2px 0}
+  .footlinks{margin-top:38px; display:flex; flex-direction:column; gap:14px}
+  .play-btn{
+    display:block; text-align:center; padding:14px 10px;
+    background:var(--panel); border:2px solid var(--gold); border-radius:12px;
+    color:var(--gold); font-weight:700; font-size:15px; text-decoration:none;
+  }
+  .back{display:block; text-align:center; color:var(--sub); font-size:13px; text-decoration:none; padding:6px}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+  <header>
+    <p class="brand">NONO GAMES マニュアル</p>
+    <h1>BORDER BLADE<span class="sub">Turf &amp; Edge</span></h1>
+  </header>
+  <hr class="rule">
+  <main>
+    <section>
+      <h2>① このゲームの目的</h2>
+      <p>誰も殺さず、刀の峰で制するアクションゲームです。3つの勢力が争う港町を探索し、9つの「証」を集めて、町の最深部への到達を目指します。</p>
+    </section>
+    <section>
+      <h2>② 遊び方の流れ</h2>
+      <ul>
+        <li>タイトル画面でシナリオを選びます（物語は4つ。それぞれ別の町と人々が登場します）
+        </li>
+        <li>「はじめから」で開始します。記録があるシナリオでは「つづきから」で再開できます
+        </li>
+        <li>町を探索し、各地にいる勢力の人々との決闘に勝って「証」を受け取ります
+        </li>
+        <li>証によって新しい能力が目覚めたり、閉ざされていた道が開いたりして、行ける場所が広がります
+        </li>
+        <li>必要な証が揃ったら最深部へ進みます。たどり着けば任務達成です
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>③ 操作のしかた</h2>
+      <ul>
+        <li><strong>左スティック</strong>：左右に倒して移動。下に倒すと下の出口へ、上に弾くと跳躍／上の出口へ
+        </li>
+        <li><strong>抜刀</strong>：斬撃と、まっすぐ飛ぶ衝撃波で攻撃します
+        </li>
+        <li><strong>跳躍</strong>：ジャンプします。壁に触れているときに押すと、壁を蹴って跳べます
+        </li>
+        <li><strong>疾風</strong>：短く速く移動するダッシュです。最初から使えます
+        </li>
+        <li><strong>峰／真</strong>：峰打ち（殺さない）と真剣（殺傷する）を切り替えます
+        </li>
+        <li><strong>調べる</strong>：近くの人に話しかけます（使えるときだけ表示されます）
+        </li>
+        <li><strong>助太刀</strong>：境界のエリアで、その土地を治める勢力に加勢します（使えるときだけ表示されます）
+        </li>
+        <li><strong>図ボタン</strong>（右上）：地図が開きます。行ったことのある場所だけが描かれ、未踏の場所は霧に隠れています
+        </li>
+        <li>キーボードでも遊べます：移動は ←→ または A／D、跳躍は ↑／W／スペース、ダッシュは Shift／K、攻撃は J／Z、調べるは E、峰／真の切り替えは T、地図は M
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>④ ルール</h2>
+      <ul>
+        <li>体力はハート6つです。0になると体力が全回復し、そのエリアの入口から仕切り直しになります。ゲームオーバーはありません。足場から落ちると体力が1つ減ります
+        </li>
+        <li>人物との決闘は、近づいて「調べる」で話しかけると始まります。峰打ちで倒すと相手は気絶し、その人の持つ証を受け取れます。勢力の長（ボス）を倒すと、その勢力は力を失います
+        </li>
+        <li>敵の兵は、仲間が倒されるのを見て怯み、逃げ出すこともあります
+        </li>
+        <li>証は全部で9つです。最深部への扉は、「幕末・霧の湊」「霧河の津・交差する舟影」「霧港ネオン・交錯する航跡」では鍵となる3つの証で開き、「戦国・霧潮の自由湊」では9つすべての証が必要です
+        </li>
+        <li>真剣で倒したところを見られると、勢力の態度が硬化します。基本は峰打ちがおすすめです
+        </li>
+        <li>境界で助太刀を重ねて敬意を得ると、決闘せずに証を譲ってもらえることもあります。奥に籠もって決闘できないボスには、この方法が道になります
+        </li>
+        <li>あなたの行動で町の情勢は少しずつ動き、境界の管轄が入れ替わったり、勢力の中で政変や寝返りが起きたりします
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>⑤ コツ・ヒント</h2>
+      <ul>
+        <li>行き詰まったら、まだ行っていない場所と、鍵になりそうな証を探しましょう。証の多くは、扉や仕掛けを開く鍵でもあります
+        </li>
+        <li>壁を蹴る力を強める証や、壁蹴りのあと空中でもう一度跳べるようになる証など、移動に関わる証を取ると探索がぐっと楽になります
+        </li>
+        <li>通行証の類を持つと、その勢力の治める境界では戦わずに通れることがあります
+        </li>
+        <li>鉤（かぎ）の道具があれば、印のある場所で落下中に体を引き上げてもらえます。霧を見通す道具があれば、隠れた足場が見える場所もあります
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>⑥ 補足</h2>
+      <ul>
+        <li>記録は自動で保存され、シナリオごとに別々に残ります
+        </li>
+        <li>記録があるシナリオで「はじめから」を押すと、記録を消す確認のダイアログが3回続けて表示されます。途中で「やめる」を選べば、消さずに戻れます
+        </li>
+        <li>音（音楽と効果音）は、タイトル画面の右上とゲーム画面の右上にある ♪ ボタンで、まとめてオン・オフできます
+        </li>
+        <li>タイトル画面で最初にタップしたときは音楽が始まるだけで、ゲームは始まりません。もう一度ボタンを押すと始まります
+        </li>
+        <li>横画面専用です。端末を横向きにしてお楽しみください
+        </li>
+      </ul>
+    </section>
+    <nav class="footlinks">
+      <a class="play-btn" href="https://ukos.github.io/nono-border-blade-playground/">▶ ゲームで遊ぶ</a>
+      <a class="back" href="../index.html">ポータルへ戻る</a>
+    </nav>
+  </main>
+</div>
+</body>
+</html>

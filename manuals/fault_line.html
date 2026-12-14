@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FAULT LINE DESTINATION: INVESTIGATION マニュアル | NONO GAMES</title>
+<meta name="description" content="FAULT LINE ― DESTINATION: INVESTIGATION のプレイヤーマニュアル。">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icon-180.png">
+<style>
+  :root{
+    --bg:#0b0e17; --panel:#131826; --panel2:#0e1220; --line:#2a3242;
+    --ink:#ece6d6; --sub:#9aa7bd; --gold:#e8b030; --accent:#6aa0e0;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:#05070c}
+  body{
+    font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP",sans-serif;
+    color:var(--ink);
+  }
+  .wrap{
+    max-width:480px; margin:0 auto; min-height:100dvh;
+    background:var(--bg);
+    padding:calc(20px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));
+    box-shadow:0 0 0 1px #1a2132, 0 0 60px rgba(0,0,0,.8);
+  }
+  header{padding:10px 0 2px}
+  .brand{margin:0; font-size:12px; font-weight:700; letter-spacing:.16em; color:var(--sub)}
+  h1{margin:8px 0 0; font-size:25px; line-height:1.35}
+  h1 .sub{display:block; margin-top:3px; font-size:15px; font-weight:600; color:var(--gold); letter-spacing:.08em}
+  .rule{height:3px; background:linear-gradient(90deg,transparent,var(--line) 20%,var(--line) 80%,transparent); margin:18px 0 2px; border:0}
+  section{margin-top:26px}
+  section h2{
+    margin:0 0 10px; font-size:16px; line-height:1.5; color:var(--gold);
+    border-bottom:1px solid var(--line); padding-bottom:6px;
+  }
+  p{margin:0; font-size:14.5px; line-height:1.9}
+  ul,ol{margin:0; padding-left:1.45em}
+  li{font-size:14.5px; line-height:1.9; margin:2px 0}
+  .footlinks{margin-top:38px; display:flex; flex-direction:column; gap:14px}
+  .play-btn{
+    display:block; text-align:center; padding:14px 10px;
+    background:var(--panel); border:2px solid var(--gold); border-radius:12px;
+    color:var(--gold); font-weight:700; font-size:15px; text-decoration:none;
+  }
+  .back{display:block; text-align:center; color:var(--sub); font-size:13px; text-decoration:none; padding:6px}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+  <header>
+    <p class="brand">NONO GAMES マニュアル</p>
+    <h1>FAULT LINE<span class="sub">DESTINATION: INVESTIGATION</span></h1>
+  </header>
+  <hr class="rule">
+  <main>
+    <section>
+      <h2>① このゲームの目的</h2>
+      <p>ネットワーク障害の「申告」を受け、観測だけを頼りに原因を特定する診断パズルです。サイドB「CRACKS」では、侵入が成立してしまう条件を特定します。</p>
+    </section>
+    <section>
+      <h2>② 遊び方の流れ</h2>
+      <ul>
+        <li>タイトル画面で「障害シナリオを選ぶ」（サイドA）か「サイドB CRACKS」を選ぶ
+        </li>
+        <li>一覧からケースを選ぶ（Lv. が難しさの目安です）
+        </li>
+        <li>申告内容と構成図を見て、原因の候補を確認する
+        </li>
+        <li>観測ボタンを押して情報を集め、矛盾する候補を消していく
+        </li>
+        <li>候補が絞れたら「これが原因」を押して診断する
+        </li>
+        <li>正解すると、証拠のつながりと一番安く解く手順、解説が表示されます（サイドB では対策も表示されます）
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>③ 操作のしかた</h2>
+      <ul>
+        <li>観測ボタン：押すと結果が画面のログに表示され、結果と矛盾する候補は自動で除外されます。一度使った観測は二度使えません
+        </li>
+        <li>「これが原因」ボタン：その候補で診断を提出します
+        </li>
+        <li>「もう一度」ボタン：結果画面から、同じケースを最初からやり直します
+        </li>
+        <li>「ケース選択へ」などの戻るボタン：ケース一覧に戻ります
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>④ ルール</h2>
+      <ul>
+        <li>観測にはコストがかかり、ケースごとに決まった予算の範囲内でしか観測できません
+        </li>
+        <li>スコアは100点から始まり、観測コスト1ごとに −5点、誤診1回ごとに −15点です（0点未満にはなりません）
+        </li>
+        <li>誤診してもゲームオーバーにはなりません。どの観測と矛盾するかが表示されるので、観測を続けて診断し直せます
+        </li>
+        <li>時間制限はありません
+        </li>
+        <li>サイドA は全29ケース、サイドB は全19ケースです。クリアしたケースには、一覧で ★ が付きます
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>⑤ コツ・ヒント</h2>
+      <ul>
+        <li>いきなり全部を観測せず、候補を大きく割り切れる観測から使うと予算が節約できます
+        </li>
+        <li>候補が1件に絞れるまで診断を急がないのが基本です。ただし誤診の減点は15点だけなので、勝負に出るのも手です
+        </li>
+        <li>結果画面の「最小コストの手順」と自分の手順を見比べると、効く観測の選び方が分かります
+        </li>
+        <li>サイドB は「何が起きたか」ではなく「なぜ侵入できたか」の条件を探すのがポイントです
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>⑥ 補足</h2>
+      <ul>
+        <li>クリア記録（★）はお使いのブラウザに保存されます。サイドA とサイドB で別々に記録されます
+        </li>
+        <li>効果音は、タイトル画面の「効果音 ON／OFF」ボタンで切り替えられます。設定は保存され、次回も引き継がれます
+        </li>
+        <li>BGM はありません
+        </li>
+      </ul>
+    </section>
+    <nav class="footlinks">
+      <a class="play-btn" href="https://ukos.github.io/nono-fault-line-playground/">▶ ゲームで遊ぶ</a>
+      <a class="back" href="../index.html">ポータルへ戻る</a>
+    </nav>
+  </main>
+</div>
+</body>
+</html>

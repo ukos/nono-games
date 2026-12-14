@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Craftsman The Making of an Engineer マニュアル | NONO GAMES</title>
+<meta name="description" content="Craftsman ― The Making of an Engineer のプレイヤーマニュアル。">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icon-180.png">
+<style>
+  :root{
+    --bg:#0b0e17; --panel:#131826; --panel2:#0e1220; --line:#2a3242;
+    --ink:#ece6d6; --sub:#9aa7bd; --gold:#e8b030; --accent:#6aa0e0;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:#05070c}
+  body{
+    font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP",sans-serif;
+    color:var(--ink);
+  }
+  .wrap{
+    max-width:480px; margin:0 auto; min-height:100dvh;
+    background:var(--bg);
+    padding:calc(20px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));
+    box-shadow:0 0 0 1px #1a2132, 0 0 60px rgba(0,0,0,.8);
+  }
+  header{padding:10px 0 2px}
+  .brand{margin:0; font-size:12px; font-weight:700; letter-spacing:.16em; color:var(--sub)}
+  h1{margin:8px 0 0; font-size:25px; line-height:1.35}
+  h1 .sub{display:block; margin-top:3px; font-size:15px; font-weight:600; color:var(--gold); letter-spacing:.08em}
+  .rule{height:3px; background:linear-gradient(90deg,transparent,var(--line) 20%,var(--line) 80%,transparent); margin:18px 0 2px; border:0}
+  section{margin-top:26px}
+  section h2{
+    margin:0 0 10px; font-size:16px; line-height:1.5; color:var(--gold);
+    border-bottom:1px solid var(--line); padding-bottom:6px;
+  }
+  p{margin:0; font-size:14.5px; line-height:1.9}
+  ul,ol{margin:0; padding-left:1.45em}
+  li{font-size:14.5px; line-height:1.9; margin:2px 0}
+  .footlinks{margin-top:38px; display:flex; flex-direction:column; gap:14px}
+  .play-btn{
+    display:block; text-align:center; padding:14px 10px;
+    background:var(--panel); border:2px solid var(--gold); border-radius:12px;
+    color:var(--gold); font-weight:700; font-size:15px; text-decoration:none;
+  }
+  .back{display:block; text-align:center; color:var(--sub); font-size:13px; text-decoration:none; padding:6px}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+  <header>
+    <p class="brand">NONO GAMES マニュアル</p>
+    <h1>Craftsman<span class="sub">The Making of an Engineer</span></h1>
+  </header>
+  <hr class="rule">
+  <main>
+    <section>
+      <h2>① このゲームの目的</h2>
+      <p>新人コーダーが、数十年にわたる技術の歴史を辿りながら一人前のエンジニア「Craftsman（匠）」へ育っていく物語を体験するゲームです。各時代の技術について「判断」と「組み立て」を重ね、全88のシナリオを進めていきます。</p>
+    </section>
+    <section>
+      <h2>② 遊び方の流れ</h2>
+      <ol>
+        <li>タイトル画面で「はじめから」（2回目以降は「つづきから」）を押す</li>
+        <li>「部」の一覧から進めたい部を選び、さらに「章」、シナリオ（技術）を選ぶ</li>
+        <li>先輩の言葉と「依頼」、守るべき「制約」を読んで、「引き受ける」を押す</li>
+        <li>「判断」：場面ごとに示される選択肢から、よいと思うものを選ぶ（1シナリオに1〜2問）</li>
+        <li>「組み立て」：バラバラに並んだピースを、正しいと思う順番にタップして並べる</li>
+        <li>「結果」が出る（成功／一部成功／失敗の3段階）。続けて「解説」でその技術の要点を読み、「記録」で技術カードを図鑑にしまう</li>
+        <li>シナリオを進めて部を最後まで終えると、次の部と新しい呼称が開く</li>
+      </ol>
+    </section>
+    <section>
+      <h2>③ 操作のしかた</h2>
+      <ul>
+        <li>すべての操作はタップだけです
+        </li>
+        <li>判断：選択肢のボタンを押すと、その場で結果と理由が表示されます。選んだあとは変えられません
+        </li>
+        <li>組み立て：下のピースを押すと上の組み立て欄へ移り、組み立て欄のピースを押すと下へ戻せます。「リセット」で全部下に戻ります。ピースを全部置くと「完成させる」が押せるようになります
+        </li>
+        <li>途中でやめたいときは、画面上の「やめて戻る」でシナリオ選択へ戻れます（そのシナリオの記録は残りません）
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>④ ルール（結果の決まり方、終わり方）</h2>
+      <ul>
+        <li>結果は「判断」の選び方と「組み立て」の並び順の両方で決まります。どちらか一方だけでは「成功」には届きません
+        </li>
+        <li>組み立ては、ピースを置いた位置が合っている数で評価されます。全て合っていれば満点、半分以上合っていれば部分点が付きます
+        </li>
+        <li>どの結果でもシナリオは「進めた」ことになり、先へ進めます。ゲームオーバーはありません
+        </li>
+        <li>もう一度同じシナリオを遊ぶと、よりよい結果で記録を更新できます（記録は一番よい結果が残ります）
+        </li>
+        <li>呼称は、新人コーダー→コーダー→プログラマ→エンジニア→シニアエンジニア→アーキテクト→Craftsman の7段階。1つの部を最後まで終えるごとに1つ上がります
+        </li>
+        <li>最後の部まで終えて Craftsman になると、タイトル画面から「エンドロール」（これまでに出会った全技術の振り返り）が見られるようになります
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>⑤ コツ・ヒント</h2>
+      <ul>
+        <li>判断に「絶対の正解」はありませんが、選択肢ごとに得点が違い、選んだ理由もその場で表示されます。失敗しても理由を読むと、次に活かせます
+        </li>
+        <li>依頼の「制約」は判断のヒントです。迷ったら制約に立ち返ってください
+        </li>
+        <li>組み立ては、その技術の「流れ」や「手順」を思い浮かべると並べやすくなります。解説を読むと、なぜその順番なのかが分かります
+        </li>
+        <li>結果が「失敗」でも技術カードは図鑑に残り、先へ進めます。まず最後まで辿って、気になる技術だけ後からやり直すのもおすすめです
+        </li>
+        <li>図鑑には集めた技術カードが全て残ります。読み返しにも使えます
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>⑥ セーブや音の設定など</h2>
+      <ul>
+        <li>進行は自動で保存されます（お使いのブラウザの中に保存されます）。タイトル画面の「つづきから」で再開できます
+        </li>
+        <li>「はじめから」を押すと、保存された進行状況を消してよいか確認が出ます。消すと最初からになります
+        </li>
+        <li>音は効果音のみです（BGMはありません）。タイトル画面の「効果音」ボタンでオン・オフを切り替えられ、設定は次回も引き継がれます
+        </li>
+      </ul>
+    </section>
+    <nav class="footlinks">
+      <a class="play-btn" href="https://ukos.github.io/nono-craftsman-playground/">▶ ゲームで遊ぶ</a>
+      <a class="back" href="../index.html">ポータルへ戻る</a>
+    </nav>
+  </main>
+</div>
+</body>
+</html>
