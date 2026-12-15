@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FEED THE DARK マニュアル | NONO GAMES</title>
+<meta name="description" content="FEED THE DARK ― No Hero Leaves のプレイヤーマニュアル。">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icon-180.png">
+<style>
+  :root{
+    --bg:#0b0e17; --panel:#131826; --panel2:#0e1220; --line:#2a3242;
+    --ink:#ece6d6; --sub:#9aa7bd; --gold:#e8b030; --accent:#6aa0e0;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:#05070c}
+  body{
+    font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP",sans-serif;
+    color:var(--ink);
+  }
+  .wrap{
+    max-width:480px; margin:0 auto; min-height:100dvh;
+    background:var(--bg);
+    padding:calc(20px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));
+    box-shadow:0 0 0 1px #1a2132, 0 0 60px rgba(0,0,0,.8);
+  }
+  header{padding:10px 0 2px}
+  .brand{margin:0; font-size:12px; font-weight:700; letter-spacing:.16em; color:var(--sub)}
+  h1{margin:8px 0 0; font-size:25px; line-height:1.35}
+  h1 .sub{display:block; margin-top:3px; font-size:15px; font-weight:600; color:var(--gold); letter-spacing:.08em}
+  .rule{height:3px; background:linear-gradient(90deg,transparent,var(--line) 20%,var(--line) 80%,transparent); margin:18px 0 2px; border:0}
+  section{margin-top:26px}
+  section h2{
+    margin:0 0 10px; font-size:16px; line-height:1.5; color:var(--gold);
+    border-bottom:1px solid var(--line); padding-bottom:6px;
+  }
+  p{margin:0; font-size:14.5px; line-height:1.9}
+  ul,ol{margin:0; padding-left:1.45em}
+  li{font-size:14.5px; line-height:1.9; margin:2px 0}
+  .footlinks{margin-top:38px; display:flex; flex-direction:column; gap:14px}
+  .play-btn{
+    display:block; text-align:center; padding:14px 10px;
+    background:var(--panel); border:2px solid var(--gold); border-radius:12px;
+    color:var(--gold); font-weight:700; font-size:15px; text-decoration:none;
+  }
+  .back{display:block; text-align:center; color:var(--sub); font-size:13px; text-decoration:none; padding:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="brand">NONO GAMES マニュアル</p>
+    <h1>FEED THE DARK<span class="sub">No Hero Leaves</span></h1>
+  </header>
+  <hr class="rule">
+  <main>
+    <section>
+      <h2>① このゲームの目的</h2>
+      <p>あなたはダンジョンの主です。村々を襲う魔物たちの棲み処であるダンジョン・コアを守るため、罠と餌場と魔物でダンジョンを整え、コアの破壊を目指して潜ってくる勇者隊を、誰一人帰さずに迎え撃ちます。勇者隊を3隊退ければ人間側は諦め、クリアです。</p>
+    </section>
+    <section>
+      <h2>② 遊び方の流れ</h2>
+      <ul>
+        <li>タイトルで「はじめから」を押して始める（続きがある時は「つづきから」）</li>
+        <li>レベルは階層そのもの。初級3層から始まり、クリアするごとに中級5層、上級10層、超上級15層と、次のステージが開いていく</li>
+        <li>「天空の眼」でダンジョン全層を見渡す。通路はワイヤーフレームの線で結ばれ、勇者隊が通る見込みの進路は琥珀色に光る</li>
+        <li>階のタブで設計マップを開き、魔素ストックを使って罠・餌場・魔物を整える。整備に手番はなく、納得いくまで組み替えられる</li>
+        <li>準備ができたら「勇者隊を迎え撃つ」を押す。勇者隊が予想進路どおりに最深部のコアを目指して進み、部屋ごとに罠・魔物・魔素の毒で体力を削られていく</li>
+        <li>体力を尽きさせればその隊を退けたことになり、魔素ストックが補充される。3隊退ければクリア</li>
+        <li>勇者隊がコアの部屋まで生きて辿り着けば、コアが破壊され、ダンジョンは崩落して敗北</li>
+      </ul>
+    </section>
+    <section>
+      <h2>③ 操作のしかた</h2>
+      <ul>
+        <li>天空の眼／各階のタブで、見渡し画面と階の設計マップを切り替える。階の切り替えでは床板がワイヤーフレームに透けてから実体化する</li>
+        <li>設計マップは盤面が画面より大きいので、ドラッグで移動（パン）して画面外のマスにも届く。タップは配置、ドラッグは移動と判定が分かれている</li>
+        <li>パレットから置きたいものを選び、部屋をタップして配置する
+          <ul>
+            <li>罠：ダーツウォール／フロアスパイク／落穴スパイク／フロストルーンの4種。強い罠ほど魔素ストックを多く使う（1〜4）</li>
+            <li>餌場：ストック1でその部屋の魔素を増やす。結晶が育ち、魔物の糧になる</li>
+            <li>進化：ストック2でその部屋の魔物が1段階育つ（最大で段階3）。部屋の魔素も少し消費する</li>
+            <li>召喚：魔素が満ちた部屋（結晶段階3）でのみ、ストック6でドラゴン／悪魔／魔石ゴーレムを呼べる。今いる魔物と交代する</li>
+            <li>飾り：マス単位で置ける箱庭の飾り。無料で、強さには影響しない</li>
+          </ul>
+        </li>
+        <li>「整える」で置いたものを外したり戻したりできる。整備は「戻す」で最大20手まで巻き戻せる</li>
+        <li>タブ列の右端の「質感あり／質感なし」ボタンで、壁と床板を質感のある絵とワイヤーフレームの線画とで切り替えられる。迷路の構造だけを読みたい時に使う</li>
+        <li>画面の ♪ ボタンで効果音のオン／オフを切り替える</li>
+      </ul>
+    </section>
+    <section>
+      <h2>④ ルール</h2>
+      <ul>
+        <li>勇者隊は9名の遠征隊。毎回体力は満タンで来るが、前の隊が学んだ知識（罠の見破り方、部屋の危険の記憶）を持ち帰って次の隊に引き継ぐ。同じ罠・同じ配置は、隊を重ねるほど効きが悪くなる</li>
+        <li>進路は「天空の眼の推論」が決める。光っている予想進路どおりに実際に進むので、整備はその線の上に集中できる。2室ある階では、安全な道と魔素の濃い道のどちらを通るかも推論が選ぶ</li>
+        <li>魔素は魔物の糧であり、勇者隊にとっては毒でしかない。部屋に入るたびに魔素の濃さに応じて体力が減り、魔素が濃い部屋（結晶が大きく育った部屋）では毒が倍になる。魔素で勇者が回復することはない</li>
+        <li>部屋に入ると、罠と魔物との戦いでも体力が減る。減り方は罠の強さと魔物の段階で決まる</li>
+        <li>魔素は隊を退けるたびに少し薄れる。魔素が枯れた部屋では魔物は進化できない</li>
+        <li>整備に使える魔素ストックには限りがある。初期量は初級6／中級8／上級12／超上級15で、1隊退けるごとに補充される（初級4／中級5／上級7／超上級9）</li>
+        <li>各部屋と勇者隊には推論の見立て（突破の見込み、想定消耗、脅威度など）が表示される。整備の優先順位を決める参考にする</li>
+        <li>クリア：勇者隊を3隊退ける／敗北：勇者隊がコアの部屋へ生きて辿り着き、コアが破壊されてダンジョンが崩落する</li>
+      </ul>
+    </section>
+    <section>
+      <h2>⑤ コツ・ヒント</h2>
+      <ul>
+        <li>まず予想進路の線を見る。光っていない部屋へ注いだストックは、その隊には効かない</li>
+        <li>魔素は毒と糧の両役。進路上の部屋を濃くすれば毒で削れ、魔物の進化や召喚の土台にもなる。ただし濃い部屋は推論に避けられることもあるので、安全な道の側に強い罠を重ねる組み合わせが効く</li>
+        <li>勇者隊は学習する。1隊目に効いた罠をそのままにすると、2隊目・3隊目には見破られて効きが落ちる。隊の合間に罠の種類や置き場所を変えると、学んだ知識が空回りする</li>
+        <li>ストックは3隊分を見て配る。1隊目で使い切ると、学習して強くなった3隊目に打つ手がなくなる</li>
+        <li>召喚は切り札。魔素の満ちた部屋を1つ育てておくと、終盤の隊に大きな一撃を用意できる</li>
+      </ul>
+    </section>
+    <section>
+      <h2>⑥ 補足</h2>
+      <ul>
+        <li>進行は自動で保存される。途中で閉じても、タイトルの「つづきから」で再開できる</li>
+        <li>「はじめから」を押すと、セーブを消してよいか3回確認のダイアログが出る</li>
+        <li>BGMはなく、効果音のみ。♪ボタンの設定と、質感あり／なしの切り替えは保存される</li>
+      </ul>
+    </section>
+    <nav class="footlinks">
+      <a class="play-btn" href="https://ukos.github.io/nono-feed-the-dark-playground/">▶ ゲームで遊ぶ</a>
+      <a class="back" href="../index.html">ポータルへ戻る</a>
+    </nav>
+  </main>
+</div>
+</body>
+</html>
