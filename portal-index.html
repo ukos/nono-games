@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NONO GAMES</title>
+<meta name="description" content="NONO GAMES — すべての世界への入口。nono のゲーム作品ポータル。">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png">
+<style>
+  :root{
+    --bg:#0b0e17; --panel:#131826; --panel2:#0e1220; --line:#2a3242;
+    --ink:#ece6d6; --sub:#9aa7bd; --gold:#e8b030; --accent:#6aa0e0;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:#05070c}
+  body{
+    font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP",sans-serif;
+    color:var(--ink);
+  }
+  /* 縦向き専用レイアウト：どんな画面でも中央の1列（最大480px）だけを使う */
+  .wrap{
+    max-width:480px; margin:0 auto; min-height:100dvh;
+    background:var(--bg);
+    padding:calc(20px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));
+    box-shadow:0 0 0 1px #1a2132, 0 0 60px rgba(0,0,0,.8);
+  }
+  header{text-align:center; padding:18px 4px 6px}
+  .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)}
+  .logo{
+    display:block; width:min(100%, 360px); height:auto; margin:0 auto;
+    padding:6px; background:var(--panel2);
+    border:3px solid #c0cadb; border-radius:18px;
+    box-shadow:0 0 0 3px #0c0e13, 0 0 24px rgba(160,180,210,.25);
+  }
+  .subtitle{margin:10px 0 2px; font-size:15px; color:var(--gold); font-weight:700; letter-spacing:.12em}
+  .lead{margin:8px auto 0; font-size:12.5px; color:var(--sub); line-height:1.7; max-width:340px}
+  .rule{height:3px; background:linear-gradient(90deg,transparent,var(--line) 20%,var(--line) 80%,transparent); margin:20px 0 4px; border:0}
+  .card{
+    display:flex; flex-direction:column; text-decoration:none; color:var(--ink);
+    background:var(--panel); border:2px solid var(--line); border-radius:14px;
+    overflow:hidden; margin:14px 0;
+  }
+  .card:active{border-color:var(--gold)}
+  .card img{
+    display:block; width:100%; height:auto;
+    background:var(--panel2);
+  }
+  .card .body{flex:1; min-width:0; padding:12px 14px 14px}
+  .card h2{margin:0; font-size:17px; line-height:1.35; text-align:left}
+  .card h2 .sub{display:block; margin-top:2px; font-size:13px; font-weight:600}
+  .card p{margin:6px 0 0; font-size:13px; line-height:1.7; color:var(--sub); text-align:left}
+  .cat{margin:28px 2px 0; font-size:14px; font-weight:700; letter-spacing:.16em; color:var(--gold)}
+  .cat:first-of-type{margin-top:10px}
+  .cardlink{display:block; text-decoration:none; color:inherit}
+  .scen{border-top:1px solid var(--line); padding:4px 14px 10px}
+  .scen h3{margin:10px 0 2px; font-size:12px; font-weight:700; letter-spacing:.14em; color:var(--gold)}
+  .scen a{display:flex; align-items:flex-start; gap:10px; padding:8px 2px 9px; border-top:1px dashed #232b3d; text-decoration:none; color:var(--ink)}
+  .scen .tx{flex:1; min-width:0}
+  .scen .th{flex:0 0 auto; width:96px; height:auto; aspect-ratio:1170/658; object-fit:cover; border-radius:6px; border:1px solid var(--line); background:var(--panel2)}
+  .scen .nm{font-size:13.5px; font-weight:700; line-height:1.45}
+  .scen .ds{display:block; margin-top:2px; font-size:12px; line-height:1.65; color:var(--sub)}
+  /* 横向き：左ペインにタイトルロゴ、右ペインの一覧だけがスクロールする */
+  @media (orientation:landscape){
+    .wrap{
+      max-width:none; height:100dvh; min-height:0; display:flex; align-items:stretch;
+      padding:0; box-shadow:none;
+    }
+    header{
+      flex:0 0 auto; align-self:center; text-align:center;
+      padding:16px 0 16px calc(28px + env(safe-area-inset-left));
+    }
+    header .logo{width:min(26vw, 280px)}
+    header .lead{max-width:260px}
+    .main{
+      flex:1; min-width:0; overflow-y:auto;
+      padding:calc(16px + env(safe-area-inset-top)) calc(28px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) 26px;
+    }
+  }
+  .play{display:none}
+  .cardbtns{display:flex; gap:10px; padding:0 14px 14px}
+  .cbtn{
+    flex:1; display:block; text-align:center; padding:10px 6px;
+    border:1.5px solid var(--gold); border-radius:10px;
+    color:var(--gold); font-size:14px; font-weight:700; text-decoration:none;
+  }
+  .cbtn.sub{border-color:var(--line); color:var(--ink)}
+  footer{margin-top:26px; text-align:center; color:var(--sub); font-size:11.5px; line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 class="sr">NONO GAMES</h1>
+    <img class="logo" src="assets/logo-portal.jpg" alt="NONO GAMES — ALL WORLDS, ONE PORTAL">
+    <p class="subtitle">すべての世界への入口</p>
+    <p class="lead">タップすると、そのままゲームが始まります。</p>
+  </header>
+  <main class="main">
+
+  <hr class="rule">
+
+  <h2 class="cat">物語と冒険</h2>
+
+  <div class="card">
+    <a class="cardlink" href="https://ukos.github.io/nono-playground/">
+    <img src="assets/logo-botd.jpg" alt="NONO: Blade of the Dawn ロゴ">
+    <div class="body">
+      <h2>NONO: Blade of the Dawn</h2>
+      <p>霧に沈んだ十六の地を、光の剣とともに巡るアクションRPG。ライバルに勝つたび、剣が育つ。</p>
+      <span class="play">▶ あそぶ</span>
+    </div>
+    </a>
+    <div class="cardbtns">
+      <a class="cbtn" href="https://ukos.github.io/nono-playground/">▶ あそぶ</a>
+      <a class="cbtn sub" href="manuals/botd.html">マニュアル</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <a class="cardlink" href="https://ukos.github.io/nono-hd2d/lite/">
+    <img src="assets/logo-lite.jpg" alt="NONO: Blade of the Dawn HD-2D lite ロゴ">
+    <div class="body">
+      <h2>NONO: Blade of the Dawn<span class="sub">HD-2D lite</span></h2>
+      <p>本編の世界を HD-2D で作り直す試作版。ドット絵のキャラが 3D の世界を歩く。</p>
+      <span class="play">▶ あそぶ</span>
+    </div>
+    </a>
+    <div class="cardbtns">
+      <a class="cbtn" href="https://ukos.github.io/nono-hd2d/lite/">▶ あそぶ</a>
+      <a class="cbtn sub" href="manuals/botd_hd2d_lite.html">マニュアル</a>
+    </div>
+  </div>
+
+  <a class="card" href="https://ukos.github.io/nono-hd2d/unity/">
+    <img src="assets/logo-hd2dfull.jpg" alt="NONO: Blade of the Dawn HD-2D FULL Spec VERSION ロゴ">
+    <div class="body">
+      <h2>NONO: Blade of the Dawn<span class="sub">HD-2D FULL Spec VERSION</span></h2>
+      <p>本編の世界を Unity で作り直す完全仕様版。リアルな 3D の湖畔を、ドット絵の nono が歩く。</p>
+      <span class="play">▶ あそぶ</span>
+    </div>
+  </a>
+
+  <div class="card">
+    <a class="cardlink" href="https://ukos.github.io/nono-playground/stage-actor/">
+    <img src="assets/logo-stageactor.png" alt="NONO Stage Actor ロゴ">
+    <div class="body">
+      <h2>NONO Stage Actor</h2>
+      <p>nono と仲間たちが名作を演じるストーリーテラー。『藪の中』『死神』『芝浜』など上演中。</p>
+      <span class="play">▶ あそぶ</span>
+    </div>
+    </a>
+    <div class="cardbtns">
+      <a class="cbtn" href="https://ukos.github.io/nono-playground/stage-actor/">▶ あそぶ</a>
+      <a class="cbtn sub" href="manuals/stage_actor.html">マニュアル</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <a class="cardlink" href="https://ukos.github.io/nono-see-playground/">
+    <img src="assets/logo-see.jpg" alt="SEE — walk through the world ロゴ">
+    <div class="body">
+      <h2>SEE<span class="sub">walk through the world</span></h2>
+      <p>200の国を歩いて世界の果てまで行き、歩いてふるさとへ帰る、戦わない旅のRPG。行きに会った人々は、帰り道で、その後を話してくれる。</p>
+      <span class="play">▶ あそぶ</span>
+    </div>
+    </a>
+    <div class="cardbtns">
+      <a class="cbtn" href="https://ukos.github.io/nono-see-playground/">▶ あそぶ</a>
+      <a class="cbtn sub" href="manuals/see.html">マニュアル</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <a class="cardlink" href="https://ukos.github.io/nono-mesh-playground/">
+    <img src="assets/logo-mesh.jpg" alt="MESH — When the City Went Silent ロゴ">
+    <div class="body">
+      <h2>MESH<span class="sub">When the City Went Silent</span></h2>
+      <p>地震と噴火で携帯網が死んだ東京。バラバラに被災した三兄弟妹が、メッシュ通信だけを頼りに実家のある街を目指す。</p>
+      <span class="play">▶ あそぶ</span>
+    </div>
+    </a>
+    <div class="cardbtns">
+      <a class="cbtn" href="https://ukos.github.io/nono-mesh-playground/">▶ あそぶ</a>
+      <a class="cbtn sub" href="manuals/mesh.html">マニュアル</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <a class="cardlink" href="https://ukos.github.io/nono-full-course-playground/">
+    <img src="assets/logo-fullcourse.jpg" alt="FULL COURSE — One Dungeon, One Feast ロゴ">
+    <div class="body">
+      <h2>FULL COURSE<span class="sub">One Dungeon, One Feast</span></h2>
+      <p>白線だけのワイヤーフレームで狩りと調理。食べて強くなって深く潜り、最下層の大物で伝説のフルコースを完成させよう。</p>
+      <span class="play">▶ あそぶ</span>
+    </div>
+    </a>
+    <div class="cardbtns">
+      <a class="cbtn" href="https://ukos.github.io/nono-full-course-playground/">▶ あそぶ</a>
+      <a class="cbtn sub" href="manuals/full_course.html">マニュアル</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <a class="cardlink" href="https://ukos.github.io/nono-the-hunted-playground/">
+    <img src="assets/logo-hunted.jpg" alt="THE HUNTED — The Other Side of the Tale ロゴ">
+    <div class="body">
+      <h2>THE HUNTED<span class="sub">The Other Side of the Tale</span></h2>
+      <p>狩られる側の物語。桃太郎の鬼の集落の長となり、退治までの30日を暮らす・備える・残すに配分する。正解はない。</p>
+      <span class="play">▶ あそぶ</span>
+    </div>
+    </a>
+    <div class="cardbtns">
+      <a class="cbtn" href="https://ukos.github.io/nono-the-hunted-playground/">▶ あそぶ</a>
+      <a class="cbtn sub" href="manuals/the_hunted.html">マニュアル</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <a class="cardlink" href="https://ukos.github.io/nono-the-peak-playground/">
+    <img src="assets/logo-peak.jpg" alt="THE PEAK — LAST BREATH: TO THE SUMMIT ロゴ">
+    <div class="body">
+      <h2>THE PEAK<span class="sub">LAST BREATH: TO THE SUMMIT</span></h2>
+      <p>鋸山からアイガー北壁へ。だんだん険しくなる山々を、最短ルートと限られた体力で登り切る山岳サバイバル・アドベンチャー。</p>
+      <span class="play">▶ あそぶ</span>
+    </div>
+    </a>
+    <div class="cardbtns">
+      <a class="cbtn" href="https://ukos.github.io/nono-the-peak-playground/">▶ あそぶ</a>
+      <a class="cbtn sub" href="manuals/the_peak.html">マニュアル</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <a class="cardlink" href="https://ukos.github.io/nono-tano-playground/">
+    <img src="assets/logo-tano.jpg" alt="TANO — The Long Road to Mad City ロゴ">
+    <div class="body">
+      <h2>TANO<span class="sub">The Long Road to Mad City</span></h2>
+      <p>田野町からマッドシティへ、寸断された800kmを戦わずに帰る長距離帰還ロードRPG。全12部・48ステージ。</p>
+      <span class="play">▶ あそぶ</span>
+    </div>
+    </a>
+    <div class="cardbtns">
+      <a class="cbtn" href="https://ukos.github.io/nono-tano-playground/">▶ あそぶ</a>
+      <a class="cbtn sub" href="manuals/tano.html">マニュアル</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <a class="cardlink" href="https://ukos.github.io/nono-magi-topos-playground/">
+    <img src="assets/logo-magi-topos.jpg" alt="MAGI topos — Gifts of the Three Magi ロゴ">
+    <div class="body">
+      <h2>MAGI topos<span class="sub">Gifts of the Three Magi</span></h2>
+      <p>12×12の盤面に素材を置いて庭を作り、実時間で育つ様子を観る箱庭シミュレータ。仕上げに、MAGI 3人格の審査を受ける。</p>
+      <span class="play">▶ あそぶ</span>
+    </div>
+    </a>
+    <div class="cardbtns">
+      <a class="cbtn" href="https://ukos.github.io/nono-magi-topos-playground/">▶ あそぶ</a>
+      <a class="cbtn sub" href="manuals/magi_topos.html">マニュアル</a>
+    </div>
+  </div>
+
+  <div class="card has-scen">
+    <a class="cardlink" href="https://ukos.github.io/nono-knot-town-playground/">
+    <img src="assets/logo-knot-town.jpg" alt="KNOT TOWN — Where AI Lives ロゴ">
+    <div class="body">
+      <h2>KNOT TOWN<span class="sub">Where AI Lives</span></h2>
+      <p>住人たちが勝手に結び、ほどけ、裏切る自律の街。1日に1手だけ、結び目に触れる観察と介入のシミュレーション。</p>
+      <span class="play">▶ あそぶ</span>
+    </div>
+    </a>
+    <div class="scen">
+      <h3>シナリオ</h3>
+      <a href="https://ukos.github.io/nono-knot-town-playground/?scenario=bakumatsu_port_v01"><span class="tx"><span class="nm">幕末・霧の湊</span><span class="ds">霧の湊町で、新撰会・長州廻船組・黒船商館の三つ巴が結び目を動かす。</span></span><img class="th" src="assets/scen-kt-bakumatsu.jpg" alt=""></a>
+      <a href="https://ukos.github.io/nono-knot-town-playground/?scenario=ancient_china_riverport_v01"><span class="tx"><span class="nm">霧河の津・交差する舟影</span><span class="ds">古代中国の川湊で、舟行・鎮守府・西域商館の思惑が交差する。</span></span><img class="th" src="assets/scen-kt-ancient-china.jpg" alt=""></a>
+      <a href="https://ukos.github.io/nono-knot-town-playground/?scenario=near_future_cyberport_v01"><span class="tx"><span class="nm">霧港ネオン・交錯する航跡</span><span class="ds">ネオンの光る近未来の港で、荷役組合・保安局・通商院がせめぎ合う。</span></span><img class="th" src="assets/scen-kt-cyberpunk.jpg" alt=""></a>
+      <a href="https://ukos.github.io/nono-knot-town-playground/?scenario=sengoku_port_v01"><span class="tx"><span class="nm">戦国・霧潮の自由湊</span><span class="ds">戦国の自由湊で、会合衆・廻船問屋・南蛮商館が結び目を競う。</span></span><img class="th" src="assets/scen-kt-sengoku.jpg" alt=""></a>
+      <a href="https://ukos.github.io/nono-knot-town-playground/?scenario=nuizuki_academy_v01"><span class="tx"><span class="nm">縫月学園・放課後の結び目</span><span class="ds">放課後の学園で、白章会・鉄線連・灯台座の三団体が結び合う。</span></span><img class="th" src="assets/scen-kt-academy.jpg" alt=""></a>
+      <a href="https://ukos.github.io/nono-knot-town-playground/?scenario=tsuzuri_town_v01"><span class="tx"><span class="nm">綴り町・提灯の結び目</span><span class="ds">提灯の灯る町内会。川端組・坂上組・新町組の義理の結び目。</span></span><img class="th" src="assets/scen-kt-chonaikai.jpg" alt=""></a>
+      <a href="https://ukos.github.io/nono-knot-town-playground/?scenario=koutou_six_lights_v01"><span class="tx"><span class="nm">紅灯町・六つの灯</span><span class="ds">六つの勢力が灯を競う紅灯町。入り組んだ結び目が渦巻く。</span></span><img class="th" src="assets/scen-kt-kabukicho.jpg" alt=""></a>
+      <a href="https://ukos.github.io/nono-knot-town-playground/?scenario=shirotsume_romance_v01"><span class="tx"><span class="nm">白詰学園・放課後の恋文</span><span class="ds">白詰学園の放課後。恋文が、生徒たちの結び目をそっと動かす。</span></span><img class="th" src="assets/scen-kt-shirotsume.jpg" alt=""></a>
+      <a href="https://ukos.github.io/nono-knot-town-playground/?scenario=backstage_theater_v01"><span class="tx"><span class="nm">結び座・千秋楽の舞台裏</span><span class="ds">千秋楽を控えた劇場の舞台裏。演出部・俳優陣・舞台技術・制作運営の結び目が動く。</span></span><img class="th" src="assets/scen-kt-backstage.jpg" alt=""></a>
+      <a href="https://ukos.github.io/nono-knot-town-playground/?scenario=shift_lead_hub_v01"><span class="tx"><span class="nm">夜結び倉庫・24時のシフト表</span><span class="ds">24時間眠らない物流拠点。早番・夜勤・配車デスク・品質安全のシフトが結び合う。</span></span><img class="th" src="assets/scen-kt-shiftlead.jpg" alt=""></a>
+      <a href="https://ukos.github.io/nono-knot-town-playground/?scenario=paw_alley_v01"><span class="tx"><span class="nm">結び路地・港町の猫模様</span><span class="ds">港町の路地と石段。魚市場・神社・喫茶軒先・空き家屋根の猫たちが結び合う。</span></span><img class="th" src="assets/scen-kt-pawalley.jpg" alt=""></a>
+    </div>
+    <div class="cardbtns">
+      <a class="cbtn" href="https://ukos.github.io/nono-knot-town-playground/">▶ あそぶ</a>
+      <a class="cbtn sub" href="manuals/knot_town.html">マニュアル</a>
+    </div>
+  </div>
+
+  <div class="card has-scen">
+    <a class="cardlink" href="https://ukos.github.io/nono-knot-realms-playground/">
+    <img src="assets/knot-realms-logo.jpg" alt="KNOT REALMS — Thrones in Flux ロゴ">
+    <div class="body">
+      <h2>KNOT REALMS<span class="sub">Thrones in Flux</span></h2>
+      <p>勢力の長となり、家臣の忠誠と野心を読みながら領地を広げる歴史戦略シミュレーション。謀反も寝返りも、家臣の心が決める。</p>
+      <span class="play">▶ あそぶ</span>
+    </div>
+    </a>
+    <div class="scen">
+      <h3>シナリオ</h3>
+      <a href="https://ukos.github.io/nono-knot-realms-playground/?scenario=genpei_v01"><span class="tx"><span class="nm">源平合戦 ― 治承・寿永の乱</span><span class="ds">1180年から60か月。平家・鎌倉・木曾義仲・奥州藤原氏の4勢力で争乱を戦う。</span></span><img class="th" src="assets/scen-kr-genpei.jpg" alt=""></a>
+      <a href="https://ukos.github.io/nono-knot-realms-playground/?scenario=sengoku_v01"><span class="tx"><span class="nm">戦国時代 ― 覇王の夜明けと群雄割拠</span><span class="ds">1560年、桶狭間の直後から96か月。織田・徳川・今川・武田・上杉・北条の6勢力。</span></span><img class="th" src="assets/scen-kr-sengoku.jpg" alt=""></a>
+      <a href="https://ukos.github.io/nono-knot-realms-playground/?scenario=rome_caesar_v01"><span class="tx"><span class="nm">古代ローマ：カエサル ― ルビコンの決断と共和政の黄昏</span><span class="ds">紀元前49年から60か月。カエサル派と元老院派、共和政を懸けた内乱。</span></span><img class="th" src="assets/scen-kr-rome-caesar.jpg" alt=""></a>
+      <a href="https://ukos.github.io/nono-knot-realms-playground/?scenario=rome_augustus_v01"><span class="tx"><span class="nm">古代ローマ：アウグストゥス ― 三頭政治の相克と帝政への道</span><span class="ds">紀元前44年から84ターン。三頭政治の同盟がほどけていく過程を戦う。</span></span><img class="th" src="assets/scen-kr-rome-augustus.jpg" alt=""></a>
+      <a href="https://ukos.github.io/nono-knot-realms-playground/?scenario=rome_nero_v01"><span class="tx"><span class="nm">古代ローマ：ネロと四皇帝（68–69年）</span><span class="ds">68年から24か月。皇帝が次々と替わる、最も慌ただしい内乱。</span></span><img class="th" src="assets/scen-kr-rome-nero.jpg" alt=""></a>
+      <a href="https://ukos.github.io/nono-knot-realms-playground/?scenario=rome_five_emperors_v01"><span class="tx"><span class="nm">古代ローマ：五賢帝</span><span class="ds">96年から56ターン。指名で後継をつなぐ安定を守りきる「守り」のシナリオ。</span></span><img class="th" src="assets/scen-kr-rome-five-emperors.jpg" alt=""></a>
+      <a href="https://ukos.github.io/nono-knot-realms-playground/?scenario=rome_constantine_v01"><span class="tx"><span class="nm">古代ローマ：コンスタンティヌス</span><span class="ds">306年から72ターン。四帝分治の崩壊から、帝国の再統一へ。</span></span><img class="th" src="assets/scen-kr-rome-constantine.jpg" alt=""></a>
+      <a href="https://ukos.github.io/nono-knot-realms-playground/?scenario=age_of_discovery_v01"><span class="tx"><span class="nm">大航海時代</span><span class="ds">1492年から50ターン。ポルトガル・スペインなど6勢力で香辛料の航路を争う。</span></span><img class="th" src="assets/scen-kr-age-of-discovery.jpg" alt=""></a>
+      <a href="https://ukos.github.io/nono-knot-realms-playground/?scenario=mongol_v01"><span class="tx"><span class="nm">モンゴル帝国</span><span class="ds">1206年から55ターン。統一と急拡大の果てに、一族のウルスが分立していく。</span></span><img class="th" src="assets/scen-kr-mongol.jpg" alt=""></a>
+      <a href="https://ukos.github.io/nono-knot-realms-playground/?scenario=world_war_era_v01"><span class="tx"><span class="nm">第二次世界大戦前後</span><span class="ds">1939年9月から72ターン。合衆国・大英帝国・ソ連・大日本帝国・自由フランスの5勢力。</span></span><img class="th" src="assets/scen-kr-world-war-era.jpg" alt=""></a>
+    </div>
+    <div class="cardbtns">
+      <a class="cbtn" href="https://ukos.github.io/nono-knot-realms-playground/">▶ あそぶ</a>
+      <a class="cbtn sub" href="manuals/knot_realms.html">マニュアル</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <a class="cardlink" href="https://ukos.github.io/nono-the-whip-playground/">
+    <img src="assets/the-whip-logo.jpg" alt="THE WHIP — Twelve Sessions ロゴ">
+    <div class="body">
+      <h2>THE WHIP<span class="sub">Twelve Sessions</span></h2>
+      <p>会派の心を読み、根回しで採決を乗り切る。全12会期の議会運営シミュレーション。</p>
+      <span class="play">▶ あそぶ</span>
+    </div>
+    </a>
+    <div class="cardbtns">
+      <a class="cbtn" href="https://ukos.github.io/nono-the-whip-playground/">▶ あそぶ</a>
+      <a class="cbtn sub" href="manuals/the_whip.html">マニュアル</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <a class="cardlink" href="https://ukos.github.io/nono-audit-trail-playground/">
+    <img src="assets/app-audit-trail.jpg" alt="AUDIT TRAIL — SYNDICATE LEDGER ロゴ">
+    <div class="body">
+      <h2>AUDIT TRAIL<span class="sub">SYNDICATE LEDGER</span></h2>
+      <p>企業グループの帳簿と監査の経営劇。稟議をさばき、資金と監査と信任の綱引きで全8四半期の完走を目指す。監査はあなたの手を学習する。</p>
+      <span class="play">▶ あそぶ</span>
+    </div>
+    </a>
+    <div class="cardbtns">
+      <a class="cbtn" href="https://ukos.github.io/nono-audit-trail-playground/">▶ あそぶ</a>
+      <a class="cbtn sub" href="manuals/audit_trail.html">マニュアル</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <a class="cardlink" href="https://ukos.github.io/nono-expedition-crown-playground/">
+    <img src="assets/app-expedition-crown.jpg" alt="EXPEDITION CROWN — The Royal Survey ロゴ">
+    <div class="body">
+      <h2>EXPEDITION CROWN<span class="sub">The Royal Survey</span></h2>
+      <p>王立測量隊の遠征サバイバル。物資と隊員の心を読み、全10行程の果てに測量標を立てて帰還を目指す。</p>
+      <span class="play">▶ あそぶ</span>
+    </div>
+    </a>
+    <div class="cardbtns">
+      <a class="cbtn" href="https://ukos.github.io/nono-expedition-crown-playground/">▶ あそぶ</a>
+      <a class="cbtn sub" href="manuals/expedition_crown.html">マニュアル</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <a class="cardlink" href="https://ukos.github.io/nono-feed-the-dark-playground/">
+    <img src="assets/app-feed-the-dark.jpg" alt="FEED THE DARK — No Hero Leaves ロゴ">
+    <div class="body">
+      <h2>FEED THE DARK<span class="sub">No Hero Leaves</span></h2>
+      <p>ダンジョン防衛・運営。罠と餌場でモンスターを育て、勇者隊を迎え撃つ。</p>
+      <span class="play">▶ あそぶ</span>
+    </div>
+    </a>
+    <div class="cardbtns">
+      <a class="cbtn" href="https://ukos.github.io/nono-feed-the-dark-playground/">▶ あそぶ</a>
+      <a class="cbtn sub" href="manuals/feed_the_dark.html">マニュアル</a>
+    </div>
+  </div>
+
+
+  <div class="card">
+    <a class="cardlink" href="https://ukos.github.io/nono-pop-up-tales-playground/">
+    <img src="assets/app-raise-upon-a-time.jpg" alt="Raise Upon a Time — A Book of Paper Worlds ロゴ">
+    <div class="body">
+      <h2>Raise Upon a Time<span class="sub">A Book of Paper Worlds</span></h2>
+      <p>開くたび、紙の世界が立ち上がるポップアップ絵本集。全10話・60見開き。</p>
+      <span class="play">▶ あそぶ</span>
+    </div>
+    </a>
+    <div class="cardbtns">
+      <a class="cbtn" href="https://ukos.github.io/nono-pop-up-tales-playground/">▶ あそぶ</a>
+      <a class="cbtn sub" href="manuals/raise_upon_a_time.html">マニュアル</a>
+    </div>
+  </div>
+
+
+  <div class="card">
+    <a class="cardlink" href="https://ukos.github.io/nono-wild-harvest-playground/">
+    <img src="assets/app-wild-harvest.jpg" alt="猟 ― WILD HARVEST ロゴ">
+    <div class="body">
+      <h2>猟<span class="sub">WILD HARVEST</span></h2>
+      <p>見えるのは猟師の目に入るものだけ。里山を歩き、痕跡と風を読んで、銃と罠で獣と向き合う狩猟生活シム。小屋で料理し、また翌朝の山へ。</p>
+      <span class="play">▶ あそぶ</span>
+    </div>
+    </a>
+    <div class="cardbtns">
+      <a class="cbtn" href="https://ukos.github.io/nono-wild-harvest-playground/">▶ あそぶ</a>
+      <a class="cbtn sub" href="manuals/wild_harvest.html">マニュアル</a>
+    </div>
+    
+  </div>
+    
+  <div class="card">
+  <a class="cardlink" href="https://ukos.github.io/nono-chasm-playground/">
+    <img src="assets/app-chasm.png" alt="CHASM: Subterranean Adventure ロゴ">
+    <div class="body">
+      <h2>CHASM<span class="sub">Subterranean Adventure</span></h2>
+      <p>市街地に開いた陥没穴から始まる地底冒険。立体フィールドの探索と、酸素・バッテリー・ロープを管理する往復サバイバル。</p>
+      <span class="play">▶ あそぶ</span>
+    </div>
+  </a>
+  <div class="cardbtns">
+    <a class="cbtn" href="https://ukos.github.io/nono-chasm-playground/">▶ あそぶ</a>
+  </div>
+</div>
+
+  <div class="card">
+    <a class="cardlink" href="https://ukos.github.io/nono-tide-basin-playground/">
+    <img src="assets/app-tide-basin.png" alt="TIDE BASIN: Tilt the Tide, Watch Them Live ロゴ">
+    <div class="body">
+      <h2>TIDE BASIN<span class="sub">Tilt the Tide, Watch Them Live</span></h2>
+      <p>灯り・舟・集落が潮目に合わせて動く小世界を、ただ眺める箱庭シミュレーター。盆を傾け、水面をなぞる、ほんの少しの干渉だけ。</p>
+      <span class="play">▶ あそぶ</span>
+    </div>
+    </a>
+    <div class="cardbtns">
+      <a class="cbtn" href="https://ukos.github.io/nono-tide-basin-playground/">▶ あそぶ</a>
+    </div>
+  </div>
+
+<h2 class="cat">パズルと推理</h2>
+
+  <div class="card">
+    <a class="cardlink" href="https://ukos.github.io/nono-the-caper-playground/">
+    <img src="assets/logo-caper.jpg" alt="THE CAPER ロゴ">
+    <div class="body">
+      <h2>THE CAPER<span class="sub">Clockwork Loot &amp; Logic</span></h2>
+      <p>スパイ SECOND のからくりパズル。下見と実行の二段構えで挑む。</p>
+      <span class="play">▶ あそぶ</span>
+    </div>
+    </a>
+    <div class="cardbtns">
+      <a class="cbtn" href="https://ukos.github.io/nono-the-caper-playground/">▶ あそぶ</a>
+      <a class="cbtn sub" href="manuals/the_caper.html">マニュアル</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <a class="cardlink" href="https://ukos.github.io/nono-probably-playground/">
+    <img src="assets/logo-probably.jpg" alt="PROBABLY — A Detective in Probabilities ロゴ">
+    <div class="body">
+      <h2>PROBABLY<span class="sub">A Detective in Probabilities</span></h2>
+      <p>証拠を集めるたびに、容疑者の「犯人である確率」が動く探偵ゲーム。制限時間の中で集める証拠を選び、確信が持てたら名指しする。</p>
+      <span class="play">▶ あそぶ</span>
+    </div>
+    </a>
+    <div class="cardbtns">
+      <a class="cbtn" href="https://ukos.github.io/nono-probably-playground/">▶ あそぶ</a>
+      <a class="cbtn sub" href="manuals/probably.html">マニュアル</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <a class="cardlink" href="https://ukos.github.io/nono-trace-court-playground/">
+    <img src="assets/logo-tracecourt.jpg" alt="TRACE COURT — Rewind the Evidence ロゴ">
+    <div class="body">
+      <h2>TRACE COURT<span class="sub">Rewind the Evidence</span></h2>
+      <p>現在の痕跡から初期配置を逆算する法廷パズル。時間を巻き戻して再現し、証言の矛盾を突く。</p>
+      <span class="play">▶ あそぶ</span>
+    </div>
+    </a>
+    <div class="cardbtns">
+      <a class="cbtn" href="https://ukos.github.io/nono-trace-court-playground/">▶ あそぶ</a>
+    </div>
+  </div>
+
+  <h2 class="cat">アクションとスポーツ</h2>
+
+  <div class="card">
+    <a class="cardlink" href="https://ukos.github.io/nono-field-golf-playground/">
+    <img src="assets/logo-fieldgolf.jpg" alt="FIELD GOLF ロゴ">
+    <div class="body">
+      <h2>FIELD GOLF</h2>
+      <p>フィールドで打つ、爽快感いちばんのゴルフ。全18コース、打ったらすぐ次のショットへ。</p>
+      <span class="play">▶ あそぶ</span>
+    </div>
+    </a>
+    <div class="cardbtns">
+      <a class="cbtn" href="https://ukos.github.io/nono-field-golf-playground/">▶ あそぶ</a>
+      <a class="cbtn sub" href="manuals/field_golf.html">マニュアル</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <a class="cardlink" href="https://ukos.github.io/nono-redline-agent-playground/">
+    <img src="assets/logo-redline.jpg" alt="REDLINE AGENT ロゴ">
+    <div class="body">
+      <h2>REDLINE AGENT</h2>
+      <p>レイが主人公のカバーシューター。スワイプで物陰を移り、赤いレーザーの敵を撃つ。</p>
+      <span class="play">▶ あそぶ</span>
+    </div>
+    </a>
+    <div class="cardbtns">
+      <a class="cbtn" href="https://ukos.github.io/nono-redline-agent-playground/">▶ あそぶ</a>
+      <a class="cbtn sub" href="manuals/redline_agent.html">マニュアル</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <a class="cardlink" href="https://ukos.github.io/nono-redline-backtrack-playground/">
+    <img src="assets/logo-redline-backtrack.jpg" alt="REDLINE AGENT — Backtrack Protocol ロゴ">
+    <div class="body">
+      <h2>REDLINE AGENT<span class="sub">Backtrack Protocol</span></h2>
+      <p>REDLINE AGENT のメトロイドヴァニア。夜の都市を探索し、能力を得て、行けなかった場所へ戻る。物語は本編と同一。</p>
+      <span class="play">▶ あそぶ</span>
+    </div>
+    </a>
+    <div class="cardbtns">
+      <a class="cbtn" href="https://ukos.github.io/nono-redline-backtrack-playground/">▶ あそぶ</a>
+      <a class="cbtn sub" href="manuals/redline_agent_bp.html">マニュアル</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <a class="cardlink" href="https://ukos.github.io/nono-kinesia-playground/">
+    <img src="assets/logo-kinesia.jpg" alt="KINESIA — The Princess Moves the World ロゴ">
+    <div class="body">
+      <h2>KINESIA<span class="sub">The Princess Moves the World</span></h2>
+      <p>念動力に覚醒した王女ユイのメトロイドヴァニア。触れずに物を引く・押す・浮かせて、王都とその地下を探索する。</p>
+      <span class="play">▶ あそぶ</span>
+    </div>
+    </a>
+    <div class="cardbtns">
+      <a class="cbtn" href="https://ukos.github.io/nono-kinesia-playground/">▶ あそぶ</a>
+      <a class="cbtn sub" href="manuals/kinesia.html">マニュアル</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <a class="cardlink" href="https://ukos.github.io/nono-wild-voices-playground/">
+    <img src="assets/logo-wildvoices.jpg" alt="WILD VOICES — Heard in a Silent City ロゴ">
+    <div class="body">
+      <h2>WILD VOICES<span class="sub">Heard in a Silent City</span></h2>
+      <p>静まり返った被災都市で、動物と話せるユーマのメトロイドヴァニア。仲間の動物たちを直接操作し、体格と能力の差で道を拓く。</p>
+      <span class="play">▶ あそぶ</span>
+    </div>
+    </a>
+    <div class="cardbtns">
+      <a class="cbtn" href="https://ukos.github.io/nono-wild-voices-playground/">▶ あそぶ</a>
+      <a class="cbtn sub" href="manuals/wild_voices.html">マニュアル</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <a class="cardlink" href="https://ukos.github.io/nono-the-wolf-playground/">
+    <img src="assets/logo-wolf.jpg" alt="THE WOLF — Run, Haru, Run ロゴ">
+    <div class="body">
+      <h2>THE WOLF<span class="sub">Run, Haru, Run</span></h2>
+      <p>退治を逃げ延びた狼の子ハルの旅。人と狼の姿を使い分け、村に紛れ、山に隠れ、棲める場所を探す。見つからないことが、いちばんの武器。</p>
+      <span class="play">▶ あそぶ</span>
+    </div>
+    </a>
+    <div class="cardbtns">
+      <a class="cbtn" href="https://ukos.github.io/nono-the-wolf-playground/">▶ あそぶ</a>
+      <a class="cbtn sub" href="manuals/the_wolf.html">マニュアル</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <a class="cardlink" href="https://ukos.github.io/nono-your-turn-playground/">
+    <img src="assets/logo-yourturn.jpg" alt="YOUR TURN — The Classics, Played by Tap ロゴ">
+    <div class="body">
+      <h2>YOUR TURN<span class="sub">The Classics, Played by Tap</span></h2>
+      <p>参考演奏を聴いて、次のフレーズは自分のタップで応えるコール＆レスポンスの演奏ゲーム。落ちてくるブロックに合わせて、クラシックの名曲を弾く。</p>
+      <span class="play">▶ あそぶ</span>
+    </div>
+    </a>
+    <div class="cardbtns">
+      <a class="cbtn" href="https://ukos.github.io/nono-your-turn-playground/">▶ あそぶ</a>
+      <a class="cbtn sub" href="manuals/your_turn.html">マニュアル</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <a class="cardlink" href="https://ukos.github.io/nono-symphony-cypher-playground/">
+    <img src="assets/logo-symphonycypher.jpg" alt="SYMPHONY CYPHER — Freeze the Score ロゴ">
+    <div class="body">
+      <h2>SYMPHONY CYPHER<span class="sub">Freeze the Score</span></h2>
+      <p>クラシック×ブレイキンの1対1リズムバトル。相手のムーブを聴いて、タップとスワイプと長押しで返す。勝敗は審査5項目・500点満点で決まる。</p>
+      <span class="play">▶ あそぶ</span>
+    </div>
+    </a>
+    <div class="cardbtns">
+      <a class="cbtn" href="https://ukos.github.io/nono-symphony-cypher-playground/">▶ あそぶ</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <a class="cardlink" href="https://ukos.github.io/nono-velocity-line-playground/">
+    <img src="assets/logo-velocity.jpg" alt="VELOCITY LINE — Chase the Wind ロゴ">
+    <div class="body">
+      <h2>VELOCITY LINE<span class="sub">Chase the Wind</span></h2>
+      <p>縦の公道から横向きのコースへ、視点が滑らかに移るHD-2Dレース。出走6人、ブーストで風を切ってゴールを目指す。制作中。</p>
+      <span class="play">▶ あそぶ</span>
+    </div>
+    </a>
+    <div class="cardbtns">
+      <a class="cbtn" href="https://ukos.github.io/nono-velocity-line-playground/">▶ あそぶ</a>
+      <a class="cbtn sub" href="manuals/velocity_line.html">マニュアル</a>
+    </div>
+  </div>
+
+  <div class="card has-scen">
+    <a class="cardlink" href="https://ukos.github.io/nono-border-blade-playground/">
+    <img src="assets/logo-border-blade.jpg" alt="BORDER BLADE — Turf &amp; Edge ロゴ">
+    <div class="body">
+      <h2>BORDER BLADE<span class="sub">Turf &amp; Edge</span></h2>
+      <p>誰も殺さず、境界を切り拓く刀剣メトロイドヴァニア。峰打ち・助太刀・通報阻止が勢力図を動かし、9つの証を集めた先では、最深部の守り手との最終決闘が待つ。</p>
+      <span class="play">▶ あそぶ</span>
+    </div>
+    </a>
+    <div class="scen">
+      <h3>シナリオ</h3>
+      <a href="https://ukos.github.io/nono-border-blade-playground/?scenario=bakumatsu_port_v01"><span class="tx"><span class="nm">幕末・霧の湊</span><span class="ds">霧の湊を駆け、新撰会・長州廻船組・黒船商館の境界を切り拓く。</span></span><img class="th" src="assets/scen-bb-bakumatsu.jpg" alt=""></a>
+      <a href="https://ukos.github.io/nono-border-blade-playground/?scenario=ancient_china_riverport_v01"><span class="tx"><span class="nm">霧河の津・交差する舟影</span><span class="ds">古代中国の川湊で、舟影の交わる境界を進む。</span></span><img class="th" src="assets/scen-bb-ancient-china.jpg" alt=""></a>
+      <a href="https://ukos.github.io/nono-border-blade-playground/?scenario=near_future_cyberport_v01"><span class="tx"><span class="nm">霧港ネオン・交錯する航跡</span><span class="ds">ネオンの霧港で、航跡の交錯する境界を進む。</span></span><img class="th" src="assets/scen-bb-cyberpunk.jpg" alt=""></a>
+      <a href="https://ukos.github.io/nono-border-blade-playground/?scenario=sengoku_port_v01"><span class="tx"><span class="nm">戦国・霧潮の自由湊</span><span class="ds">戦国の自由湊で、霧潮の境界を切り拓く。</span></span><img class="th" src="assets/scen-bb-sengoku.jpg" alt=""></a>
+    </div>
+    <div class="cardbtns">
+      <a class="cbtn" href="https://ukos.github.io/nono-border-blade-playground/">▶ あそぶ</a>
+      <a class="cbtn sub" href="manuals/border_blade.html">マニュアル</a>
+    </div>
+  </div>
+
+  <h2 class="cat">仕事を遊ぶ</h2>
+
+  <div class="card">
+    <a class="cardlink" href="https://ukos.github.io/nono-world-enhancer-playground/">
+    <img src="assets/logo-world-enhancer.jpg" alt="World Enhancer — Learn the Tools, Enhance the World ロゴ">
+    <div class="body">
+      <h2>World Enhancer<span class="sub">Learn the Tools, Enhance the World</span></h2>
+      <p>3D素人がツールの使い方を学び、平たい世界を美しくしていくデスクトップRPG。作業を覚えることが経験値になる。</p>
+      <span class="play">▶ あそぶ</span>
+    </div>
+    </a>
+    <div class="cardbtns">
+      <a class="cbtn" href="https://ukos.github.io/nono-world-enhancer-playground/">▶ あそぶ</a>
+      <a class="cbtn sub" href="manuals/world_enhancer.html">マニュアル</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <a class="cardlink" href="https://ukos.github.io/nono-craftsman-playground/">
+    <img src="assets/logo-craftsman.jpg" alt="Craftsman — The Making of an Engineer ロゴ">
+    <div class="body">
+      <h2>Craftsman<span class="sub">The Making of an Engineer</span></h2>
+      <p>新人コーダーが匠（Craftsman）になるまでを辿る、判断と組み立ての体験型シナリオゲーム。</p>
+      <span class="play">▶ あそぶ</span>
+    </div>
+    </a>
+    <div class="cardbtns">
+      <a class="cbtn" href="https://ukos.github.io/nono-craftsman-playground/">▶ あそぶ</a>
+      <a class="cbtn sub" href="manuals/craftsman.html">マニュアル</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <a class="cardlink" href="https://ukos.github.io/nono-oncall-playground/">
+    <img src="assets/logo-oncall.jpg" alt="ONCALL — Keep the Lights On ロゴ">
+    <div class="body">
+      <h2>ONCALL<span class="sub">Keep the Lights On</span></h2>
+      <p>インフラチームの当番。問い合わせと障害を捌き、仕組みに残すと後のシフトで自動で片づく。</p>
+      <span class="play">▶ あそぶ</span>
+    </div>
+    </a>
+    <div class="cardbtns">
+      <a class="cbtn" href="https://ukos.github.io/nono-oncall-playground/">▶ あそぶ</a>
+      <a class="cbtn sub" href="manuals/oncall.html">マニュアル</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <a class="cardlink" href="https://ukos.github.io/nono-fault-line-playground/">
+    <img src="assets/logo-faultline.jpg" alt="FAULT LINE ロゴ">
+    <div class="body">
+      <h2>FAULT LINE<span class="sub">DESTINATION: INVESTIGATION</span></h2>
+      <p>観測だけを頼りにネットワーク障害の原因を特定する診断パズル。</p>
+      <span class="play">▶ あそぶ</span>
+    </div>
+    </a>
+    <div class="cardbtns">
+      <a class="cbtn" href="https://ukos.github.io/nono-fault-line-playground/">▶ あそぶ</a>
+      <a class="cbtn sub" href="manuals/fault_line.html">マニュアル</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <a class="cardlink" href="https://ukos.github.io/nono-hurry-up-playground/">
+    <img src="assets/logo-hurryup.jpg" alt="HURRY UP!! — Rush Hour Survival ロゴ">
+    <div class="body">
+      <h2>HURRY UP!!<span class="sub">Rush Hour Survival</span></h2>
+      <p>自宅から勤務先へ。遅延・運休・満員電車を相手に、路線選択と体力・ストレスの管理で9時の始業に間に合わせる通勤シミュレーション。</p>
+      <span class="play">▶ あそぶ</span>
+    </div>
+    </a>
+    <div class="cardbtns">
+      <a class="cbtn" href="https://ukos.github.io/nono-hurry-up-playground/">▶ あそぶ</a>
+      <a class="cbtn sub" href="manuals/hurry_up.html">マニュアル</a>
+    </div>
+  </div>
+
+  <h2 class="cat">学ぶ（システム系）</h2>
+
+  <div class="card">
+    <a class="cardlink" href="https://ukos.github.io/nono-route-301-playground/">
+    <img src="assets/logo-route301.jpg" alt="ROUTE 301 ロゴ">
+    <div class="body">
+      <h2>ROUTE 301</h2>
+      <p>CCNA（200-301）v2.0 の試験対策アプリ。全200問の「試験対策編」に本番形式の模擬試験、復習モード、現場のユースケースに対処する「現場実践編」50件。</p>
+      <span class="play">▶ あそぶ</span>
+    </div>
+    </a>
+    <div class="cardbtns">
+      <a class="cbtn" href="https://ukos.github.io/nono-route-301-playground/">▶ あそぶ</a>
+      <a class="cbtn sub" href="manuals/route_301.html">マニュアル</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <a class="cardlink" href="https://ukos.github.io/nono-select-star-playground/">
+    <img src="assets/logo-selectstar.jpg" alt="SELECT * — Every Quest Is a Query ロゴ">
+    <div class="body">
+      <h2>SELECT *<span class="sub">Every Quest Is a Query</span></h2>
+      <p>ワードタイルをドラッグ＆ドロップで並べてSQLを組み立て、クエストを解くパズル。</p>
+      <span class="play">▶ あそぶ</span>
+    </div>
+    </a>
+    <div class="cardbtns">
+      <a class="cbtn" href="https://ukos.github.io/nono-select-star-playground/">▶ あそぶ</a>
+      <a class="cbtn sub" href="manuals/select_star.html">マニュアル</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <a class="cardlink" href="https://ukos.github.io/nono-pipe-it-playground/">
+    <img src="assets/logo-pipeit.jpg" alt="PIPE IT! — Script More, Work Less ロゴ">
+    <div class="body">
+      <h2>PIPE IT!<span class="sub">Script More, Work Less</span></h2>
+      <p>PowerShell で運用作業をこなすゲーム。最初はコマンドを手打ちし、スクリプトを組めるようになると、その作業は次から自動化される。</p>
+      <span class="play">▶ あそぶ</span>
+    </div>
+    </a>
+    <div class="cardbtns">
+      <a class="cbtn" href="https://ukos.github.io/nono-pipe-it-playground/">▶ あそぶ</a>
+      <a class="cbtn sub" href="manuals/pipe_it.html">マニュアル</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <a class="cardlink" href="https://ukos.github.io/nono-cloudsmith-playground/">
+    <img src="assets/logo-cloudsmith.jpg" alt="CLOUDSMITH — Forge Your Secure Environment ロゴ">
+    <div class="body">
+      <h2>CLOUDSMITH<span class="sub">Forge Your Secure Environment</span></h2>
+      <p>安全なクラウド環境を組み立てる構築シミュレーション。概念から実践、事故対応まで4編で学ぶ。</p>
+      <span class="play">▶ あそぶ</span>
+    </div>
+    </a>
+    <div class="cardbtns">
+      <a class="cbtn" href="https://ukos.github.io/nono-cloudsmith-playground/">▶ あそぶ</a>
+      <a class="cbtn sub" href="manuals/cloudsmith.html">マニュアル</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <a class="cardlink" href="https://ukos.github.io/nono-am-pm-playground/">
+    <img src="assets/logo-ampm.jpg" alt="AM/PM — Morning Theory, Afternoon Battle ロゴ">
+    <div class="body">
+      <h2>AM/PM<span class="sub">Morning Theory, Afternoon Battle</span></h2>
+      <p>IPA 情報処理技術者試験の試験対策アプリ。IPAが公表する本物の試験問題で学ぶ問題集、本番形式の模擬試験、間違えた問題の復習。</p>
+      <span class="play">▶ あそぶ</span>
+    </div>
+    </a>
+    <div class="cardbtns">
+      <a class="cbtn" href="https://ukos.github.io/nono-am-pm-playground/">▶ あそぶ</a>
+      <a class="cbtn sub" href="manuals/am_pm.html">マニュアル</a>
+    </div>
+  </div>
+
+  <h2 class="cat">学ぶ（それ以外）</h2>
+
+  <div class="card">
+    <a class="cardlink" href="https://ukos.github.io/nono-small-talk-playground/">
+    <img src="assets/logo-smalltalk.jpg" alt="SMALL TALK — Mistakes Welcome ロゴ">
+    <div class="body">
+      <h2>SMALL TALK<span class="sub">Mistakes Welcome</span></h2>
+      <p>英語しか通じない小さな街で暮らす生活ゲーム。会話の選択が攻略で、間違えても話は進む。</p>
+      <span class="play">▶ あそぶ</span>
+    </div>
+    </a>
+    <div class="cardbtns">
+      <a class="cbtn" href="https://ukos.github.io/nono-small-talk-playground/">▶ あそぶ</a>
+      <a class="cbtn sub" href="manuals/small_talk.html">マニュアル</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <a class="cardlink" href="https://ukos.github.io/nono-the-ledger-playground/">
+    <img src="assets/logo-ledger.jpg" alt="THE LEDGER — Books That Balance ロゴ">
+    <div class="body">
+      <h2>THE LEDGER<span class="sub">Books That Balance</span></h2>
+      <p>日商簿記（3級・2級）の試験対策アプリ。仕訳を中心に学ぶ問題集・模擬試験・間違えた問題の復習。2級は現場実践編つき。問題はオリジナル。</p>
+      <span class="play">▶ あそぶ</span>
+    </div>
+    </a>
+    <div class="cardbtns">
+      <a class="cbtn" href="https://ukos.github.io/nono-the-ledger-playground/">▶ あそぶ</a>
+      <a class="cbtn sub" href="manuals/the_ledger.html">マニュアル</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <a class="cardlink" href="https://ukos.github.io/nono-life-plan-playground/">
+    <img src="assets/logo-lifeplan.jpg" alt="LIFE PLAN — Money for Every Stage ロゴ">
+    <div class="body">
+      <h2>LIFE PLAN<span class="sub">Money for Every Stage</span></h2>
+      <p>FP技能検定（3級・2級）対策アプリ。日本FP協会が公表する本物の試験問題の問題集・模擬試験・復習で合格を目指す。</p>
+      <span class="play">▶ あそぶ</span>
+    </div>
+    </a>
+    <div class="cardbtns">
+      <a class="cbtn" href="https://ukos.github.io/nono-life-plan-playground/">▶ あそぶ</a>
+      <a class="cbtn sub" href="manuals/life_plan.html">マニュアル</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <a class="cardlink" href="https://ukos.github.io/nono-kaku-playground/">
+    <img src="assets/logo-kaku.jpg" alt="KAKU — Every Stroke Counts ロゴ">
+    <div class="body">
+      <h2>KAKU<span class="sub">Every Stroke Counts</span></h2>
+      <p>漢検の試験対策アプリ。知識系は選択式、書き取りは手書き＋筆順・画数チェック。全10級（8級〜1級）、問題はオリジナル。</p>
+      <span class="play">▶ あそぶ</span>
+    </div>
+    </a>
+    <div class="cardbtns">
+      <a class="cbtn" href="https://ukos.github.io/nono-kaku-playground/">▶ あそぶ</a>
+      <a class="cbtn sub" href="manuals/kaku.html">マニュアル</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <a class="cardlink" href="https://ukos.github.io/nono-muscle-maker-playground/">
+    <img src="assets/app-muscle-maker.jpg" alt="MUSCLE MAKER — One More Rep ロゴ">
+    <div class="body">
+      <h2>MUSCLE MAKER<span class="sub">One More Rep</span></h2>
+      <p>ジムのマシン12種で組むワークアウト支援。4択の手応えで重量と機材を調整する。</p>
+      <span class="play">▶ あそぶ</span>
+    </div>
+    </a>
+    <div class="cardbtns">
+      <a class="cbtn" href="https://ukos.github.io/nono-muscle-maker-playground/">▶ あそぶ</a>
+      <a class="cbtn sub" href="manuals/muscle_maker.html">マニュアル</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <a class="cardlink" href="https://ukos.github.io/nono-chord-flow-playground/">
+    <img src="assets/chord-flow-keyvisual.jpg" alt="CHORD FLOW: Feel the Progression キービジュアル">
+    <div class="body">
+      <h2>CHORD FLOW<span class="sub">Feel the Progression</span></h2>
+      <p>定番コード進行を、機能色とフロー図と和音ループで耳と手で覚える学習アプリ。ラボモード公開中・クイズは準備中。</p>
+      <span class="play">▶ あそぶ</span>
+    </div>
+    </a>
+    <div class="cardbtns">
+      <a class="cbtn" href="https://ukos.github.io/nono-chord-flow-playground/">▶ あそぶ</a>
+    </div>
+  </div>
+
+  <footer>
+    NONO GAMES<br>
+    ブラウザですぐに遊べます（インストール不要）
+  </footer>
+  </main>
+</div>
+</body>
+</html>
