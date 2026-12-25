@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RING INFERENCE '66 マニュアル | NONO GAMES</title>
+<meta name="description" content="RING INFERENCE '66のプレイヤーマニュアル。こちらの癖を学習する非言語・推論AIと、肩の引き・重心・視線のテレグラフだけで読み合う、1966年のレトロフューチャー・ボクシング。">
+<style>
+  :root{--bg:#f2ebe0;--panel:#fffdf6;--line:#c9bfa5;--ink:#2b2a29;--sub:#6f6a5e;--accent:#1f6e78}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:#232120}
+  body{font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP",sans-serif;color:var(--ink)}
+  .wrap{max-width:480px;margin:0 auto;min-height:100dvh;background:var(--bg);padding:calc(20px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));box-shadow:0 0 0 1px var(--line)}
+  .brand{margin:0;font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--sub)}
+  h1{margin:8px 0 0;font-size:25px;line-height:1.35}
+  h1 .sub{display:block;margin-top:3px;font-size:14px;font-weight:600;color:var(--accent);letter-spacing:.06em}
+  .rule{height:3px;background:var(--line);margin:18px 0 2px;border:0}
+  section{margin-top:26px}
+  section h2{margin:0 0 10px;font-size:16px;line-height:1.5;color:var(--accent);border-bottom:1px solid var(--line);padding-bottom:6px}
+  p{margin:0 0 10px;font-size:14.5px;line-height:1.9}
+  ul{margin:0;padding-left:1.45em}
+  li{font-size:14.5px;line-height:1.9;margin:2px 0}
+  .footlinks{margin-top:38px;display:flex;flex-direction:column;gap:14px}
+  .play-btn{display:block;text-align:center;padding:14px 10px;background:var(--panel);border:2px solid var(--accent);border-radius:12px;color:var(--accent);font-weight:700;font-size:15px;text-decoration:none}
+  .back{display:block;text-align:center;color:var(--sub);font-size:13px;text-decoration:none;padding:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="brand">NONO GAMES マニュアル</p>
+    <h1>RING INFERENCE '66<span class="sub">読むAIとの、言葉のない読み合い</span></h1>
+  </header>
+  <hr class="rule">
+  <main>
+    <section>
+      <h2>これはどんなアプリか</h2>
+      <p>1966年のレトロフューチャー×ミッドセンチュリーのリングで戦う、1対1のボクシングです。相手は「非言語・推論AI」。セリフも吹き出しもなく、こちらの癖を学習して次の手を逆算し、その判断は肩の引き・重心の沈み・視線の移動（テレグラフ）として数フレーム前に現れます。読むことと、釣ることが勝敗を分けます。</p>
+      <p>※現在制作中です。内容は更新される場合があります。</p>
+    </section>
+    <section>
+      <h2>操作と技</h2>
+      <ul>
+        <li><b>移動：</b>A / D（← / →）。スタミナが回復します。</li>
+        <li><b>ジャブ（J）：</b>発生0.14秒の速い上段。ダメージ7。</li>
+        <li><b>フック（K）：</b>発生0.28秒、重い上段。ダメージ14。</li>
+        <li><b>ボディ（L）：</b>下段。ダメージ11。相手の下ガード読みに。</li>
+        <li><b>上ガード（W / ↑ 長押し）：</b>上段を防ぎ、被弾は20%に。</li>
+        <li><b>下ガード／ダック（S / ↓ 長押し）：</b>下段を防ぎ、被弾は20%に。</li>
+        <li><b>ステップ（Space）：</b>完全回避。スタミナを10使います。</li>
+      </ul>
+      <p>相手の発生中（予備動作）や攻撃中に当てるとカウンターとなり、ダメージは1.45倍、ヒットストップとノックバックも強くなります。</p>
+    </section>
+    <section>
+      <h2>相手AIの読み</h2>
+      <p>AIはこちらの直近8手の履歴と「ジャブの後にフックを出しやすい」といった遷移の癖を学習し、次に来る手を確率で推定しています。意図はモードとして現れます。</p>
+      <ul>
+        <li><b>OBSERVE：</b>距離を保って観察。序盤はこちら。</li>
+        <li><b>READ：</b>来そうな上段／下段への先読みの備え。</li>
+        <li><b>BAIT：</b>ガードを揺さぶるため、あえて逆のゾーンを叩く。</li>
+        <li><b>COUNTER：</b>こちらの予備動作を検知して、防御やステップを優先。</li>
+        <li><b>RESET：</b>スタミナが減ると距離を取って立て直す。</li>
+      </ul>
+      <p>同じ締めパターンを繰り返すと読まれます。誘いのジャブでAIの推論を外させ、空振りにカウンターを合わせるのが上級の読み合いです。画面右上の「AI推論テレメトリ」では、AIの予測確率と意図モードを確認できます。</p>
+    </section>
+  </main>
+  <div class="footlinks">
+    <a class="play-btn" href="https://ukos.github.io/nono-ring-inference/">▶ あそぶ</a>
+    <a class="back" href="../index.html">NONO GAMES ポータルへ戻る</a>
+  </div>
+</div>
+</body>
+</html>

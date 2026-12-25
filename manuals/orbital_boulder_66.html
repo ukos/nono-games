@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ORBITAL BOULDER '66 マニュアル | NONO GAMES</title>
+<meta name="description" content="ORBITAL BOULDER '66のプレイヤーマニュアル。重心と保持コストを読む物理・姿勢推論エンジンと、震えと呼吸で判断を伝えるライバルAIとの同時登攀ボルダリング。">
+<style>
+  :root{--bg:#f2ebe0;--panel:#fffdf6;--line:#c9bfa5;--ink:#2b2a29;--sub:#6f6a5e;--accent:#1f6e78}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:#232120}
+  body{font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP",sans-serif;color:var(--ink)}
+  .wrap{max-width:480px;margin:0 auto;min-height:100dvh;background:var(--bg);padding:calc(20px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));box-shadow:0 0 0 1px var(--line)}
+  .brand{margin:0;font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--sub)}
+  h1{margin:8px 0 0;font-size:25px;line-height:1.35}
+  h1 .sub{display:block;margin-top:3px;font-size:14px;font-weight:600;color:var(--accent);letter-spacing:.06em}
+  .rule{height:3px;background:var(--line);margin:18px 0 2px;border:0}
+  section{margin-top:26px}
+  section h2{margin:0 0 10px;font-size:16px;line-height:1.5;color:var(--accent);border-bottom:1px solid var(--line);padding-bottom:6px}
+  p{margin:0 0 10px;font-size:14.5px;line-height:1.9}
+  ul{margin:0;padding-left:1.45em}
+  li{font-size:14.5px;line-height:1.9;margin:2px 0}
+  .footlinks{margin-top:38px;display:flex;flex-direction:column;gap:14px}
+  .play-btn{display:block;text-align:center;padding:14px 10px;background:var(--panel);border:2px solid var(--accent);border-radius:12px;color:var(--accent);font-weight:700;font-size:15px;text-decoration:none}
+  .back{display:block;text-align:center;color:var(--sub);font-size:13px;text-decoration:none;padding:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="brand">NONO GAMES マニュアル</p>
+    <h1>ORBITAL BOULDER '66<span class="sub">重心を読む、同時登攀の競り合い</span></h1>
+  </header>
+  <hr class="rule">
+  <main>
+    <section>
+      <h2>これはどんなアプリか</h2>
+      <p>1966年のレトロフューチャー×ミッドセンチュリーの壁を、ライバルNPCと同時に登るボルダリングです。物理・姿勢推論エンジンが、4点支持の重心とホールドの保持コストから姿勢の安定度を常時評価します。疲労と判断は数値ではなく、手足の震え・呼吸のリズム・オブザベーションの「間」で伝わります。</p>
+      <p>※現在制作中です。内容は更新される場合があります。</p>
+    </section>
+    <section>
+      <h2>操作</h2>
+      <ul>
+        <li><b>動かす手足の選択：</b>1＝左手 / 2＝右手 / 3＝左足 / 4＝右足（画面下のボタンでも切替可）。</li>
+        <li><b>移動：</b>壁のホールドをクリック／タップ。</li>
+        <li><b>シェイク（Space）：</b>手を振って握力を回復します。</li>
+        <li><b>ダイナミックムーブ（DでON／OFF）：</b>リーチが伸びる代わりに消費の大きい跳躍ムーブ。</li>
+        <li><b>リセット（R）。</b></li>
+      </ul>
+    </section>
+    <section>
+      <h2>ホールドの種類</h2>
+      <ul>
+        <li><b>ガバ（Teal）：</b>保持コスト0.70倍。持ちやすく、回復しやすい。</li>
+        <li><b>スローパー（Mustard）：</b>1.15倍。重心が崩れると急激に消費します。</li>
+        <li><b>カチ（Orange）：</b>1.55倍。高負荷ですが、核心部の突破に使います。</li>
+        <li><b>TOP（Ivory）：</b>0.50倍。左手か右手で保持すれば完登です。</li>
+      </ul>
+      <p>3点支持を保ち、足に体重を乗せて腕を休ませるのが長く登るコツです。</p>
+    </section>
+    <section>
+      <h2>ライバルAIの判断</h2>
+      <ul>
+        <li><b>OBSERVE：</b>登る前のルート観察。目線と間で読み取ります。</li>
+        <li><b>STATIC：</b>高度の上昇量と保持コストの差が最も有利なホールドを堅実に選ぶ。</li>
+        <li><b>DYNO：</b>握力に余裕がある場面で、遠い上位ホールドへ一気に跳ぶ。</li>
+        <li><b>REST：</b>握力が減り、姿勢が安定している場面で一時停止して回復。</li>
+        <li><b>REBALANCE：</b>届く候補がない場合に姿勢を整え直す。</li>
+      </ul>
+      <p>ライバルが核心部の手前で休むか、ヨレを承知で突っ込むかは推論しだいです。相手のムーブと、落ちた箇所の観察が、自分のルート修正の教材になります。画面右上の「AI推論テレメトリ」で、双方の握力（GRIP）・安定度（STAB）・AI意図を確認できます。</p>
+    </section>
+  </main>
+  <div class="footlinks">
+    <a class="play-btn" href="https://ukos.github.io/nono-orbital-boulder/">▶ あそぶ</a>
+    <a class="back" href="../index.html">NONO GAMES ポータルへ戻る</a>
+  </div>
+</div>
+</body>
+</html>

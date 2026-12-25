@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ORBITAL FUTSAL '66 マニュアル | NONO GAMES</title>
+<meta name="description" content="ORBITAL FUTSAL '66のプレイヤーマニュアル。視線・体の向き・三角形ラインで意図を共有する非言語・推論AIフットサル。1966年の軌道上アリーナが舞台。">
+<style>
+  :root{--bg:#f2ebe0;--panel:#fffdf6;--line:#c9bfa5;--ink:#2b2a29;--sub:#6f6a5e;--accent:#1f6e78}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:#232120}
+  body{font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP",sans-serif;color:var(--ink)}
+  .wrap{max-width:480px;margin:0 auto;min-height:100dvh;background:var(--bg);padding:calc(20px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));box-shadow:0 0 0 1px var(--line)}
+  .brand{margin:0;font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--sub)}
+  h1{margin:8px 0 0;font-size:25px;line-height:1.35}
+  h1 .sub{display:block;margin-top:3px;font-size:14px;font-weight:600;color:var(--accent);letter-spacing:.06em}
+  .rule{height:3px;background:var(--line);margin:18px 0 2px;border:0}
+  section{margin-top:26px}
+  section h2{margin:0 0 10px;font-size:16px;line-height:1.5;color:var(--accent);border-bottom:1px solid var(--line);padding-bottom:6px}
+  p{margin:0 0 10px;font-size:14.5px;line-height:1.9}
+  ul{margin:0;padding-left:1.45em}
+  li{font-size:14.5px;line-height:1.9;margin:2px 0}
+  .footlinks{margin-top:38px;display:flex;flex-direction:column;gap:14px}
+  .play-btn{display:block;text-align:center;padding:14px 10px;background:var(--panel);border:2px solid var(--accent);border-radius:12px;color:var(--accent);font-weight:700;font-size:15px;text-decoration:none}
+  .back{display:block;text-align:center;color:var(--sub);font-size:13px;text-decoration:none;padding:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="brand">NONO GAMES マニュアル</p>
+    <h1>ORBITAL FUTSAL '66<span class="sub">三角形と罠の、言葉のない連携</span></h1>
+  </header>
+  <hr class="rule">
+  <main>
+    <section>
+      <h2>これはどんなアプリか</h2>
+      <p>1966年の軌道上アリーナを舞台にした、レトロフューチャー×ミッドセンチュリーのスモールサイド・フットサルです。指示コマンドも吹き出しもありません。味方と相手は「非言語・推論AI」で動き、視線・体の向き・三角形のライン・あえて開けられた罠スペースが、そのまま意図の伝達になります。</p>
+      <p>※現在制作中です。内容は更新される場合があります。</p>
+    </section>
+    <section>
+      <h2>ルールと操作</h2>
+      <ul>
+        <li><b>対戦形式：</b>3対3（Teal vs Orange）。壁バウンドのON／OFFを切り替えられます（壁ありはストリートの味付け）。</li>
+        <li><b>移動：</b>WASD / 矢印キー（Shiftでダッシュ）。</li>
+        <li><b>パス／操作キャラ切替（J）：</b>ボール保持時は前方の受け手へのリードパス、非保持時は最寄りの味方へ切り替えます。</li>
+        <li><b>シュート（K）：</b>ゴールの上下のコースを狙って放ちます。</li>
+        <li><b>リセット（R）。</b></li>
+      </ul>
+    </section>
+    <section>
+      <h2>味方AI（空間補完推論）</h2>
+      <ul>
+        <li><b>TRIANGLE：</b>攻撃時、ボール保持者と三角形を作るサポート位置へ自動で展開します。</li>
+        <li><b>CUTBACK：</b>相手陣の深くへ入ったら、折り返しや裏抜けのレーンへ動きます。</li>
+        <li><b>LAYOFF／COVER：</b>ボール奪回後の逃げ道の確保と、自陣のカバーを担います。</li>
+      </ul>
+      <p>ボール保持者の体の向きと、相手プレスの距離から「パスが通る三角形」を計算しています。言葉なしでも、走り込む位置で意図が伝わります。</p>
+    </section>
+    <section>
+      <h2>相手AI（コース遮断と傾向学習）</h2>
+      <p>相手はこちらの「パス選択率」を集計して学習します。パスに偏れば LANE_TRAP（パスレーンの封鎖と罠ゾーンの形成）へ、シュートに偏れば HALF_BLOCK（ゴールとの中間を消す半身ブロック）へ切り替わります。偏りを突かれたら、あえて逆の選択で揺さぶるのが読み合いです。画面右上の「AI推論テレメトリ」で、三角形ライン・罠ゾーン・推論モードの表示を切り替えられます。</p>
+    </section>
+  </main>
+  <div class="footlinks">
+    <a class="play-btn" href="https://ukos.github.io/nono-orbital-futsal/">▶ あそぶ</a>
+    <a class="back" href="../index.html">NONO GAMES ポータルへ戻る</a>
+  </div>
+</div>
+</body>
+</html>
