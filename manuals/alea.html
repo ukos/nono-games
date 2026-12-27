@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ALEA マニュアル | NONO GAMES</title>
+<meta name="description" content="ALEA: Every Roll, a New Songのプレイヤーマニュアル。ジャンルを選ぶと、6つのランダムスロットと非言語推論AIが曲を作るAI作曲アプリ。">
+<style>
+  :root{--bg:#f2ebe0;--panel:#fffdf6;--line:#c9bfa5;--ink:#2b2a29;--sub:#6f6a5e;--accent:#1f6e78}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:#232120}
+  body{font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP",sans-serif;color:var(--ink)}
+  .wrap{max-width:480px;margin:0 auto;min-height:100dvh;background:var(--bg);padding:calc(20px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));box-shadow:0 0 0 1px var(--line)}
+  .brand{margin:0;font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--sub)}
+  h1{margin:8px 0 0;font-size:25px;line-height:1.35}
+  h1 .sub{display:block;margin-top:3px;font-size:14px;font-weight:600;color:var(--accent);letter-spacing:.06em}
+  .rule{height:3px;background:var(--line);margin:18px 0 2px;border:0}
+  section{margin-top:26px}
+  section h2{margin:0 0 10px;font-size:16px;line-height:1.5;color:var(--accent);border-bottom:1px solid var(--line);padding-bottom:6px}
+  p{margin:0 0 10px;font-size:14.5px;line-height:1.9}
+  ul{margin:0;padding-left:1.45em}
+  li{font-size:14.5px;line-height:1.9;margin:2px 0}
+  .footlinks{margin-top:38px;display:flex;flex-direction:column;gap:14px}
+  .play-btn{display:block;text-align:center;padding:14px 10px;background:var(--panel);border:2px solid var(--accent);border-radius:12px;color:var(--accent);font-weight:700;font-size:15px;text-decoration:none}
+  .back{display:block;text-align:center;color:var(--sub);font-size:13px;text-decoration:none;padding:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="brand">NONO GAMES マニュアル</p>
+    <h1>ALEA<span class="sub">Every Roll, a New Song</span></h1>
+  </header>
+  <hr class="rule">
+  <main>
+    <section>
+      <h2>これはどんなアプリか</h2>
+      <p>ジャンルを選ぶだけで、AIが曲を作ってくれる作曲アプリです。曲のニュアンスは、毎回ランダムに提示される6つの数値スロットで決まります。言葉で指示するのではなく、スロットを回して、気に入った偶然を留めて、曲にしていく——それが ALEA の作曲です。タイトルの ALEA は、ラテン語で「サイコロ」の意味です。</p>
+      <p>作曲を担うのは、数値ベクトルだけをやり取りする非言語・軽量推論AIです。AIは確率と重みを返し、音符の展開はローカルの作曲エンジンが受け持ちます。</p>
+      <p>※現在はプロトタイプ（Step 1〜3）を公開中です。</p>
+    </section>
+    <section>
+      <h2>作曲の流れ</h2>
+      <ul>
+        <li><b>ジャンル選択：</b>作りたい曲のジャンルを選びます。指定するのはこれだけです。</li>
+        <li><b>スロット提示：</b>6つのスロットに、その回の値がランダムに出ます。</li>
+        <li><b>ロックと再抽選：</b>気に入ったスロットはロックでき、残りだけを回し直せます。</li>
+        <li><b>生成と試聴：</b>スロットの値から曲が生成されます。前の曲と聴き比べることもできます。</li>
+        <li><b>APPLY / UNDO：</b>気に入れば APPLY で採用、違えば UNDO で取り消します。</li>
+        <li><b>シード保存：</b>乱数のシードを保存すれば、偶然生まれた曲をあとからそのまま再現できます。</li>
+      </ul>
+    </section>
+    <section>
+      <h2>6つのスロット</h2>
+      <ul>
+        <li><b>PULSE（テンポ帯）：</b>曲の速さ。ジャンルの許容範囲の中で決まります。</li>
+        <li><b>COLOR（和声・旋法）：</b>使う音階と緊張感。和声の色を決めます。</li>
+        <li><b>DENSITY（密度・展開）：</b>音の密度と展開の量。静かな曲にも、厚い曲にもなります。</li>
+        <li><b>MOTION（揺らぎ・癖）：</b>タイミングの揺れや弾き方の癖。きっちりも、ゆったりも。</li>
+        <li><b>GRIT（質感・DSP強度）：</b>音の質感。クリーンな音から、テープのような味付けまで。</li>
+        <li><b>VOICE（声ネタ）：</b>曲の境界で小さく入る声の量。Mute (0%) の無音枠も常に出ます。</li>
+      </ul>
+    </section>
+    <section>
+      <h2>コード進行について</h2>
+      <p>和声の土台には、学習アプリ「CHORD FLOW」で扱う鉄板のコード進行12種（王道、カノン、小室、丸サ、ツーファイブワン、ポップパンク、50s、1625、アンダルシア、セカンダリードミナント、クリシェ、マイナー251）を使います。ジャンルと COLOR スロットに応じて、推論AIが進行への重み付けを変えます。</p>
+    </section>
+    <section>
+      <h2>VOICE（声ネタ）について</h2>
+      <p>声ネタは主役ではなく、曲の境界（イントロの頭、サビの直前、ブレイク、アウトロの余韻）でだけ小さく入る補助のレイヤーです。1曲に入る回数には上限があり、VOICE が Mute (0%) のときは完全に入りません。</p>
+    </section>
+    <section>
+      <h2>セーブについて</h2>
+      <p>採用した曲とシードはブラウザに保存されます。タイトル画面の「つづきから」は、採用した曲があるときだけ表示されます。「はじめから」を選ぶと保存データが消えるため、確認のダイアログが3回出ます。</p>
+    </section>
+    <div class="footlinks">
+      <a class="play-btn" href="https://ukos.github.io/nono-alea-playground/">▶ あそぶ</a>
+      <a class="back" href="../index.html">← NONO GAMES にもどる</a>
+    </div>
+  </main>
+</div>
+</body>
+</html>
