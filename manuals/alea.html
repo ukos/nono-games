@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ALEA マニュアル | NONO GAMES</title>
-<meta name="description" content="ALEA: Every Roll, a New Songのプレイヤーマニュアル。ジャンルを選ぶと、6つのランダムスロットと非言語推論AIが曲を作るAI作曲アプリ。">
+<meta name="description" content="ALEA: Every Roll, a New Songのプレイヤーマニュアル。ジャンルを選ぶと、6つのランダムスロットと学習した小型AIがメロディを作るAI作曲アプリ。">
 <style>
   :root{--bg:#f2ebe0;--panel:#fffdf6;--line:#c9bfa5;--ink:#2b2a29;--sub:#6f6a5e;--accent:#1f6e78}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -36,13 +36,13 @@
     <section>
       <h2>これはどんなアプリか</h2>
       <p>ジャンルを選ぶだけで、AIが曲を作ってくれる作曲アプリです。曲のニュアンスは、毎回ランダムに提示される6つの数値スロットで決まります。言葉で指示するのではなく、スロットを回して、気に入った偶然を留めて、曲にしていく——それが ALEA の作曲です。タイトルの ALEA は、ラテン語で「サイコロ」の意味です。</p>
-      <p>作曲を担うのは、数値ベクトルだけをやり取りする非言語・軽量推論AIです。AIは確率と重みを返し、音符の展開はローカルの作曲エンジンが受け持ちます。</p>
-      <p>※現在はプロトタイプ（Step 1〜3）を公開中です。</p>
+      <p>メロディは、学習した小型AI（ニューラルネット）が作ります。AIはブラウザの中だけで動き、通信も文章の入出力もありません。コード進行、曲の構成、伴奏は、今までどおりルールと乱数で作ります。AIが作るのはメロディであり、曲のすべてをAIが作曲するわけではありません。</p>
+      <p>※現在は v0.6.0 を公開中です。ジャンルは9つから選べます。</p>
     </section>
     <section>
       <h2>作曲の流れ</h2>
       <ul>
-        <li><b>ジャンル選択：</b>作りたい曲のジャンルを選びます。指定するのはこれだけです。</li>
+        <li><b>ジャンル選択：</b>作りたい曲のジャンルを選びます。指定するのはこれだけです。全9ジャンル（KAYOKYOKU、GOSPEL、CHANSON を含みます）。</li>
         <li><b>スロット提示：</b>6つのスロットに、その回の値がランダムに出ます。</li>
         <li><b>ロックと再抽選：</b>気に入ったスロットはロックでき、残りだけを回し直せます。</li>
         <li><b>生成と試聴：</b>スロットの値から曲が生成されます。前の曲と聴き比べることもできます。</li>
@@ -60,6 +60,14 @@
         <li><b>GRIT（質感・DSP強度）：</b>音の質感。クリーンな音から、テープのような味付けまで。</li>
         <li><b>VOICE（声ネタ）：</b>曲の境界で小さく入る声の量。Mute (0%) の無音枠も常に出ます。</li>
       </ul>
+    </section>
+    <section>
+      <h2>メロディを作るAIについて</h2>
+      <p>メロディ生成AIの学習データは、著作権の切れた曲から選んだものです。OpenEWLD（MITライセンス）と OpenScore Lieder（CC0）の2つのコーパスを使っています。</p>
+      <p>クレジット：OpenScore Lieder Corpus（https://github.com/OpenScore/Lieder）</p>
+      <p>KAYOKYOKU（大正・昭和初期の歌謡曲風）の雰囲気は、ヨナ抜き音階などのルールで出しています。歌謡曲そのものを学習したものではありません。CHANSON は、ゆっくりめの曲の多くが3拍子になります。</p>
+      <p>音源には、アコーディオン、オルガン、ナイロンギター、バイオリン、クラリネット、三味線が加わりました（FluidR3 GM、MITライセンス）。</p>
+      <p>新しい曲のコードは「A5_」で始まります。「A1_」から「A4_」で始まる曲は、今までと同じ演奏です。</p>
     </section>
     <section>
       <h2>コード進行について</h2>
